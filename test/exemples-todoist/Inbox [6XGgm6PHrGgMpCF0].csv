@@ -1,0 +1,5 @@
+﻿TYPE;CONTENT;DESCRIPTION;PRIORITY;INDENT;AUTHOR;RESPONSIBLE;DATE;DATE_LANG;TIMEZONE
+task;Ranger le garage;"Une ligne
+et une autre";4;1;Camille (1);;;fr;Europe/Paris
+task;Ranger le garage;;4;1;Camille (1);;;fr;Europe/Paris
+mystere;Ligne inconnue;;;;;;;;

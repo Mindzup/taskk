@@ -1,0 +1,4 @@
+# Les mêmes octets sur Mac, Linux et Windows : la version de l'app est l'empreinte de ses fichiers.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

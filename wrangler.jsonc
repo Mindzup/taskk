@@ -1,0 +1,20 @@
+{
+  // Taskk sur Cloudflare. Ce fichier ne contient aucun numéro de compte ni de base : l'installation (outils/taskk.mjs) les ajoute dans une
+  // copie, wrangler.compte.json, qui reste sur votre ordinateur. Ne mettez pas en ligne avec « wrangler deploy » : utilisez npm run publier.
+  // Secrets du Worker, tirés au hasard à l'installation et jamais affichés : CLE (accès), RAPPELS_PUBLIQUE et RAPPELS_PRIVEE (notifications).
+  "name": "taskk",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }],
+  // Les fichiers de l'app (public/) ne sortent jamais seuls : le Worker passe d'abord et vérifie la connexion.
+  "assets": { "directory": "public", "binding": "FICHIERS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "BASE", "database_name": "taskk", "database_id": "local", "migrations_dir": "migrations" }],
+  "ai": { "binding": "IA" },
+  // Un passage par minute, pour les rappels (src/rappels.js). Un compte gratuit a droit à 5 passages programmés en tout.
+  "triggers": { "crons": ["* * * * *"] },
+  // Journaux : seulement les messages d'erreur, jamais le contenu des visites. Pas de « traces » : elles
+  // noteraient les adresses que le serveur lit, donc l'adresse secrète d'un agenda Google.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false }, "traces": { "enabled": false } }
+}

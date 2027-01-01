@@ -1,0 +1,11 @@
+TYPE,CONTENT,DESCRIPTION,PRIORITY,INDENT,AUTHOR,RESPONSIBLE,DATE,DATE_LANG,TIMEZONE,DURATION,DURATION_UNIT,DEADLINE,DEADLINE_LANG,IS_COLLAPSED
+meta,view_style=board,,,,,,,,,,,,,
+section,To do,,,,,,,,,,,,,
+task,Water the [lemon tree](https://example.com/lemon) @outside @plants,,1,1,Alex (2),,every! 3 days,en,Europe/Paris,,,,,
+task,Check the soil,,4,2,Alex (2),,,en,Europe/Paris,,,,,
+task,Take a picture,,4,3,Alex (2),,,en,Europe/Paris,,,,,
+task,Order seeds,,3,1,Alex (2),Robin (3),"every 14 jan, 14 apr",en,Europe/Paris,,,,,
+task,Meet the neighbours,,4,1,Alex (2),,Jan 27 2027 10:00,en,Europe/Paris,45,minute,,,
+task,Renew the insurance,,4,1,Alex (2),,,en,Europe/Paris,,,2027-02-15,en,
+task,Call the nursery,,4,1,Alex (2),,2027-01-20 09:00,en,America/Toronto,,,,,
+note,"[[file {""file_name"":""plan.pdf"",""file_url"":""https://example.com/plan.pdf""}]]",,,,Alex (2),,,,,,,,,

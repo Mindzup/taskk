@@ -1,0 +1,8 @@
+TYPE,CONTENT,DESCRIPTION,PRIORITY,INDENT,AUTHOR,RESPONSIBLE,DATE,DATE_LANG,TIMEZONE,DURATION,DURATION_UNIT,DEADLINE,DEADLINE_LANG,IS_COLLAPSED
+meta,view_style=list,,,,,,,,,,,,,
+,,,,,,,,,,,,,,
+task,Acheter du café @magasin,"Moulu, pas en grains",2,1,Camille (1),,chaque lundi à 18h,fr,Europe/Paris,,,,,
+task,Prendre les sacs,,4,2,Camille (1),,,fr,Europe/Paris,,,,,
+section,Frais,,,,,,,,,,,,,
+task,"Fromage, beurre et ""petits"" yaourts",,4,1,Camille (1),,27 janv. 2027,fr,Europe/Paris,,,,,
+note,Le marché ferme à 13 h,,,,Camille (1),,,,,,,,,

@@ -1,0 +1,9 @@
+# Propre à votre compte, ou recréé tout seul : jamais dans git.
+node_modules/
+.wrangler/
+.taskk/
+wrangler.compte.json
+sauvegardes/
+.dev.vars*
+.env*
+.DS_Store

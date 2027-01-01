@@ -1,0 +1,23 @@
+{
+  "name": "Taskk",
+  "short_name": "Taskk",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icone-noir-rond-180-6d5eec30.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icone-noir-rond-512-e6300cf2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

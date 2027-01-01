@@ -1,0 +1,20 @@
+{
+  "name": "taskk",
+  "version": "6.4.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "installer": "node --no-warnings outils/taskk.mjs installer",
+    "etat": "node --no-warnings outils/taskk.mjs etat",
+    "mettre-a-jour": "node --no-warnings outils/taskk.mjs mettre-a-jour",
+    "publier": "node --no-warnings outils/taskk.mjs publier",
+    "sauvegarde": "node --no-warnings outils/taskk.mjs sauvegarde",
+    "code-oublie": "node --no-warnings outils/taskk.mjs code-oublie",
+    "essai": "node --no-warnings outils/essai-local.mjs",
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "version": "node outils/version.mjs"
+  },
+  "dependencies": { "wrangler": "4.177.0" }
+}

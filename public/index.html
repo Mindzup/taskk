@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="fr" data-page="2c157233">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Taskk</title>
+<link rel="icon" href="/icone-blanc-liste-180-4bcd61ef.png"><link rel="apple-touch-icon" href="/icone-blanc-liste-180-4bcd61ef.png"><link rel="manifest" href="/manifeste-blanc-liste-11361ed5.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Taskk">
+<script src="/app/apparence.js"></script>
+<link rel="preload" href="/app/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app/style.css">
+<link rel="stylesheet" id="style-ordi" href="/app/ordi.css" media="(min-width: 900px) and (hover: hover) and (pointer: fine), (min-width: 1000px) and (orientation: landscape)">
+<script type="module" src="/app/main.js"></script>
+</head>
+<body>
+<div class="bande" aria-hidden="true"></div>
+<svg class="dessins" aria-hidden="true" focusable="false">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect class="plein" x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+  <symbol id="i-taches" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></symbol>
+  <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M4 7.5h8.5M18.5 7.5H20M4 16.5h1.5M11.5 16.5H20"/><circle cx="15.5" cy="7.5" r="2.5"/><circle cx="8.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M9 6.5 4.5 11 9 15.5M4.5 11H14a5 5 0 0 1 0 10h-2.5"/></symbol>
+  <symbol id="i-plus-loin" viewBox="0 0 24 24"><circle class="plein" cx="5.5" cy="12" r="1.6"/><circle class="plein" cx="12" cy="12" r="1.6"/><circle class="plein" cx="18.5" cy="12" r="1.6"/></symbol>
+  <symbol id="i-corbeille" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/></symbol>
+  <symbol id="i-suite" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+  <symbol id="i-avant" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m19.5 19.5-4.6-4.6"/></symbol>
+  <symbol id="i-lire" viewBox="0 0 24 24"><path class="plein" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect class="plein" x="6.5" y="5" width="4" height="14" rx="1.2"/><rect class="plein" x="13.5" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-relancer" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15"/></symbol>
+  <symbol id="i-repete" viewBox="0 0 24 24"><path d="M4.5 11.5V10a4 4 0 0 1 4-4h10M15.5 3l3 3-3 3M19.5 12.5V14a4 4 0 0 1-4 4h-10M8.5 21l-3-3 3-3"/></symbol>
+  <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M4 10.5h16M8.5 3.5v3.5M15.5 3.5v3.5"/></symbol>
+  <symbol id="i-cloche-barree" viewBox="0 0 24 24"><path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5M4.5 16.5h15M10.5 19.8h3M4.5 4l15 16"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5M4.5 16.5h15M10.5 19.8h3"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 24 24"><path d="M6 21V4.5M6 5.2c4.2-2.6 7.2 2.2 12 0v8.6c-4.8 2.2-7.8-2.6-12 0"/></symbol>
+  <symbol id="i-etiquette" viewBox="0 0 24 24"><path d="M4 12.6V5.5A1.5 1.5 0 0 1 5.5 4h7.1a2 2 0 0 1 1.4.6l5.9 5.9a2 2 0 0 1 0 2.8l-6.6 6.6a2 2 0 0 1-2.8 0L4.6 14a2 2 0 0 1-.6-1.4Z"/><circle class="plein" cx="8.5" cy="8.5" r="1.4"/></symbol>
+  <symbol id="i-boite" viewBox="0 0 24 24"><path d="M4 13.5 6.4 6a2 2 0 0 1 1.9-1.4h7.4A2 2 0 0 1 17.6 6l2.4 7.5v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Zm0 0h4.5a3.5 3.5 0 0 0 7 0H20"/></symbol>
+  <symbol id="i-filtre" viewBox="0 0 24 24"><path d="M4.5 6.5h15M7.5 12h9M10.5 17.5h3"/></symbol>
+  <symbol id="i-dossier" viewBox="0 0 24 24"><path d="M4 8a2.5 2.5 0 0 1 2.5-2.5h3.2l2 2.5h5.8A2.5 2.5 0 0 1 20 10.5v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="3.5"/><circle class="plein" cx="9" cy="9.700" r="1.5"/><path d="m4.500 16.500 4-3.600 3 2.500 4-4.400 4.300 4.500"/></symbol>
+  <symbol id="o-auj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><circle class="plein" cx="12" cy="12" r="2"/></symbol>
+  <symbol id="o-auj-la" viewBox="0 0 24 24"><path class="plein" fill-rule="evenodd" d="M12 2.9a9.1 9.1 0 1 0 0 18.2 9.1 9.1 0 0 0 0-18.2Zm0 7.1a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></symbol>
+  <symbol id="o-avenir" viewBox="0 0 24 24"><rect x="3.75" y="5.5" width="16.5" height="14.5" rx="3.5"/><path d="M3.75 10.5h16.5M8 2.75v4M16 2.75v4"/></symbol>
+  <symbol id="o-avenir-la" viewBox="0 0 24 24"><path class="plein" d="M7.25 4.6h9.5a4.4 4.4 0 0 1 4.4 4.4v.6H2.85V9a4.4 4.4 0 0 1 4.4-4.4ZM2.85 11.4h18.3v5.1a4.4 4.4 0 0 1-4.4 4.4h-9.5a4.4 4.4 0 0 1-4.4-4.4Z"/><path d="M8 2.75v3M16 2.75v3"/></symbol>
+  <symbol id="o-idees" viewBox="0 0 24 24"><path d="M9.25 18v-1.59A6.75 6.75 0 1 1 14.75 16.41V18ZM9.75 21h4.5"/></symbol>
+  <symbol id="o-idees-la" viewBox="0 0 24 24"><path class="comble" d="M9.25 18v-1.59A6.75 6.75 0 1 1 14.75 16.41V18Z"/><path d="M9.75 21h4.5"/></symbol>
+  <symbol id="o-parcourir" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.75"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.75"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.75"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.75"/></symbol>
+  <symbol id="o-parcourir-la" viewBox="0 0 24 24"><rect class="comble" x="4" y="4" width="6.5" height="6.5" rx="1.75"/><rect class="comble" x="13.5" y="4" width="6.5" height="6.5" rx="1.75"/><rect class="comble" x="4" y="13.5" width="6.5" height="6.5" rx="1.75"/><rect class="comble" x="13.5" y="13.5" width="6.5" height="6.5" rx="1.75"/></symbol>
+  <symbol id="i-section" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h10"/></symbol>
+  <symbol id="i-selection" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></symbol>
+  <symbol id="i-tri" viewBox="0 0 24 24"><path d="M7.5 5v14M4 15.5 7.5 19l3.5-3.5M16.5 19V5M13 8.5 16.5 5 20 8.5"/></symbol>
+  <symbol id="i-copie" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 8.5V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5.5a3 3 0 0 0 3 3h1.5"/></symbol>
+  <symbol id="i-crayon" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 15 15.8 4.8a2.1 2.1 0 0 1 3 0l.4.4a2.1 2.1 0 0 1 0 3L9 18.4l-4.5 1.1ZM13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-monter" viewBox="0 0 24 24"><path d="m5.5 15 6.5-6.5 6.5 6.5"/></symbol>
+  <symbol id="i-haut" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-descendre" viewBox="0 0 24 24"><path d="M12 5v13.5M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7Z"/></symbol>
+  <symbol id="i-etoile-la" viewBox="0 0 24 24"><path class="comble" d="m12 4 2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7Z"/></symbol>
+</svg>
+
+<div id="app">
+  <a id="alerte" class="alerte" href="/connexion" hidden>Connexion expirée <b>Se reconnecter</b></a>
+  <button type="button" id="alerte-rappels" class="alerte" hidden><span></span><b></b></button>
+  <div id="alerte-fuseau" class="alerte" role="status" hidden><span></span><button type="button" data-fait="changer"><b>Changer</b></button><button type="button" class="rond" data-fait="non" aria-label="Garder l’heure du compte"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+
+  <main id="taches" class="ecran">
+    <header class="haut">
+      <button type="button" id="t-retour" class="rond" aria-label="Retour" hidden><svg class="trait"><use href="#i-avant"/></svg></button>
+      <div class="titres"><h1 id="t-titre"></h1><p id="t-sous" class="petit"></p></div>
+      <button type="button" id="cal-auj" class="lien" aria-label="Revenir à aujourd’hui" hidden><svg class="trait"><use href="#o-auj"/></svg><span>Aujourd’hui</span></button>
+      <button type="button" class="rond defaire" aria-label="Annuler le dernier geste" disabled><svg class="trait"><use href="#i-retour"/></svg></button>
+      <button type="button" id="t-reglages" class="rond ouvrir-reglages" aria-label="Réglages" hidden><svg class="trait"><use href="#i-reglages"/></svg></button>
+      <button type="button" id="t-menu" class="rond" aria-label="Options de la liste"><svg class="trait"><use href="#i-plus-loin"/></svg></button>
+      <button type="button" id="t-fini" class="bouton fort petit-bouton" hidden>OK</button>
+      <div class="cal-barre" id="cal-barre" hidden>
+        <div class="segments fins" id="cal-vues" role="tablist" aria-label="Période affichée"><button type="button" role="tab" data-cal="jour" aria-selected="true">Jour</button><button type="button" role="tab" data-cal="semaine" aria-selected="false">Semaine</button><button type="button" role="tab" data-cal="mois" aria-selected="false">Mois</button></div>
+        <button type="button" id="cal-avant" class="rond" aria-label="Avant"><svg class="trait"><use href="#i-avant"/></svg></button><button type="button" id="cal-apres" class="rond" aria-label="Après"><svg class="trait"><use href="#i-suite"/></svg></button>
+      </div>
+    </header>
+    <button type="button" id="t-points" class="points" aria-expanded="false" hidden></button>
+    <div id="cal" class="cal" hidden></div>
+    <div id="t-defile" class="defile">
+      <label class="recherche" id="t-recherche" hidden><svg class="trait"><use href="#i-loupe"/></svg><input id="t-chercher" type="search" placeholder="Chercher" aria-label="Chercher une tâche, un projet, une idée" autocomplete="off" autocapitalize="none" enterkeyhint="search"></label>
+      <div id="t-liste"></div>
+    </div>
+  </main>
+
+  <main id="idees" class="ecran" hidden>
+    <header class="idees-haut">
+      <div class="grands" id="vues-idees" role="tablist" aria-label="Vue">
+        <button type="button" role="tab" data-vue="discover" aria-selected="true">Discover</button><button type="button" role="tab" data-vue="toutes" aria-selected="false">Toutes</button>
+      </div>
+      <button type="button" class="rond defaire" aria-label="Annuler le dernier geste" disabled><svg class="trait"><use href="#i-retour"/></svg></button>
+      <button type="button" id="loupe" class="rond" aria-label="Chercher une idée"><svg class="trait"><use href="#i-loupe"/></svg></button>
+      <button type="button" class="rond ouvrir-reglages" aria-label="Réglages"><svg class="trait"><use href="#i-reglages"/></svg></button>
+    </header>
+
+    <section id="discover" aria-label="Discover">
+      <div id="d-flot"></div>
+      <div id="rouleau" role="group" aria-label="Idées"></div>
+      <div id="d-points" aria-hidden="true"></div>
+      <p id="compte" class="hors-vue" aria-live="polite"></p>
+      <div id="d-fleches"><button type="button" id="idee-avant" class="rond" aria-label="Idée précédente"><svg class="trait"><use href="#i-monter"/></svg></button><button type="button" id="idee-apres" class="rond" aria-label="Idée suivante"><svg class="trait"><use href="#i-bas"/></svg></button></div>
+      <div id="gestes" role="group" aria-label="Que faire de cette idée">
+        <button type="button" id="g-plus-tard"><svg class="pointe"><use href="#i-avant"/></svg>Plus tard</button>
+        <button type="button" id="g-supprimer" aria-label="Supprimer"><svg class="trait"><use href="#i-corbeille"/></svg></button>
+        <button type="button" id="en-tache">Tâche<svg class="pointe"><use href="#i-suite"/></svg></button>
+      </div>
+      <div id="vu" class="vide" hidden>
+        <h1 id="vu-titre"></h1>
+        <p id="vu-suite"></p>
+        <button type="button" id="vu-voir" class="bouton" hidden>Les voir</button>
+        <button type="button" id="vu-noter" class="bouton">Noter une idée</button>
+      </div>
+      <div id="d-jours" inert>
+        <p class="d-titre">La revoir dans<span id="d-jours-date"></span></p>
+        <div id="d-tambour" role="slider" tabindex="0" aria-label="Nombre de jours" aria-valuemin="1" aria-valuemax="90"></div>
+        <div class="d-valide"><button type="button" class="bouton" id="d-jours-non">Annuler</button><button type="button" class="bouton" id="d-jours-ok">Valider</button></div>
+      </div>
+      <div id="d-cases" class="d-zones" role="group" aria-label="La revoir dans" inert>
+        <p class="d-titre">La revoir dans<span class="d-idee"></span></p>
+        <div><button type="button" class="n" data-j="1"><b>1</b>jour</button><button type="button" class="n" data-j="7"><b>7</b>jours</button></div><div><button type="button" class="n" data-j="14"><b>14</b>jours</button><button type="button" class="n" data-j="30"><b>30</b>jours</button></div>
+        <div><button type="button" id="d-choisir">Choisir le nombre de jours</button></div><div><button type="button" class="q" id="d-cases-non">Annuler</button></div>
+      </div>
+      <div id="d-tenir" class="d-zones" aria-hidden="true">
+        <p class="d-titre"><b id="d-tenir-titre">La revoir dans</b><span class="d-idee"></span></p>
+        <div><span class="n" data-j="1"><b>1</b>jour</span><span class="n" data-j="7"><b>7</b>jours</span></div><div><span class="n" data-j="14"><b>14</b>jours</span><span class="n" data-j="30"><b>30</b>jours</span></div>
+        <div><span data-k="jours">Choisir le nombre de jours</span></div><div><span data-k="tache">En faire une tâche<svg class="trait"><use href="#i-fleche"/></svg></span></div><div><span class="q" data-k="suppr">Supprimer</span><span class="q" data-k="non">Annuler</span></div>
+      </div>
+      <p id="d-vague" aria-hidden="true"></p>
+      <div id="d-chercher" role="search" inert>
+        <div class="d-champ"><label class="recherche"><svg class="trait"><use href="#i-loupe"/></svg><input id="d-mot" type="search" placeholder="Chercher une idée" aria-label="Chercher une idée" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></label><button type="button" class="lien" id="d-fermer">Fermer</button></div>
+        <div id="d-projets" class="puces" role="group" aria-label="Projet"></div>
+        <div id="d-trouvees"></div>
+      </div>
+    </section>
+
+    <section id="toutes" aria-label="Toutes les idées" hidden>
+      <label class="recherche"><svg class="trait"><use href="#i-loupe"/></svg><input id="chercher" type="search" placeholder="Chercher" aria-label="Chercher une idée" autocomplete="off" autocapitalize="none" enterkeyhint="search"></label>
+      <div id="filtres" class="puces" role="group" aria-label="Projet"></div>
+      <div id="defile" class="defile">
+        <ul id="vocales" class="lignes"></ul>
+        <ul id="liste" class="lignes"></ul>
+        <p id="rien" class="petit rien" hidden></p>
+        <button type="button" id="vers-corbeille" class="lien" hidden></button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="barre" aria-label="Navigation">
+    <button type="button" class="onglet" data-vers="auj"><svg class="trait"><use href="#o-auj"/></svg><svg class="trait la"><use href="#o-auj-la"/></svg><span class="long">Aujourd’hui</span><span class="court">Auj.</span></button>
+    <button type="button" class="onglet" data-vers="avenir"><svg class="trait"><use href="#o-avenir"/></svg><svg class="trait la"><use href="#o-avenir-la"/></svg><span>À venir</span></button>
+    <button type="button" id="centre" class="centre" aria-label="Ajouter une tâche"><svg class="trait"><use href="#i-plus"/></svg></button>
+    <button type="button" class="onglet" data-vers="idees"><svg class="trait"><use href="#o-idees"/></svg><svg class="trait la"><use href="#o-idees-la"/></svg><span>Idées</span></button>
+    <button type="button" class="onglet" data-vers="parcourir"><svg class="trait"><use href="#o-parcourir"/></svg><svg class="trait la"><use href="#o-parcourir-la"/></svg><span>Parcourir</span></button>
+  </nav>
+  <div id="selection" role="toolbar" aria-label="Tâches sélectionnées" hidden>
+    <button type="button" data-fait="date"><svg class="trait"><use href="#i-calendrier"/></svg><span>Date</span></button>
+    <button type="button" data-fait="projet"><svg class="trait"><use href="#i-dossier"/></svg><span>Déplacer</span></button>
+    <button type="button" data-fait="priorite"><svg class="trait"><use href="#i-drapeau"/></svg><span>Priorité</span></button>
+    <button type="button" data-fait="etiquette"><svg class="trait"><use href="#i-etiquette"/></svg><span>Étiquette</span></button>
+    <button type="button" data-fait="terminer"><svg class="trait"><use href="#i-taches"/></svg><span>Terminer</span></button>
+    <button type="button" data-fait="supprimer"><svg class="trait"><use href="#i-corbeille"/></svg><span>Supprimer</span></button>
+  </div>
+  <input type="file" id="fichier" accept="image/*" multiple hidden tabindex="-1" aria-hidden="true">
+  <div id="bulle" role="status" aria-live="polite"><span id="bulle-texte"></span><span id="bulle-actions"></span></div>
+</div>
+
+<dialog id="ajout" class="feuille dessus" aria-label="Ajouter">
+  <div class="tete-feuille">
+    <div class="segments" id="mode" role="tablist" aria-label="Ce que tu ajoutes"><button type="button" role="tab" data-mode="tache" aria-selected="true">Tâche</button><button type="button" role="tab" data-mode="idee" aria-selected="false">Idée</button></div>
+    <span class="cote"><button type="button" id="joindre" class="rond" aria-label="Ajouter une image" hidden><svg class="trait"><use href="#i-image"/></svg></button><button type="button" id="dicter" class="rond" aria-label="Dicter"><svg class="trait"><use href="#i-micro"/></svg></button><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></span>
+  </div>
+  <div id="saisie">
+    <textarea id="champ" rows="1" placeholder="Une tâche ?" aria-label="Une tâche" enterkeyhint="done" autocapitalize="sentences" maxlength="4000"></textarea>
+    <div id="champ-propose"></div>
+    <div id="ajout-images" class="images" role="group" aria-label="Images" hidden></div>
+    <input id="champ-note" placeholder="Description" aria-label="Description" maxlength="4000" autocomplete="off" enterkeyhint="done">
+    <div id="compris" class="puces" role="group" aria-label="Ce qui a été compris" hidden></div>
+    <div class="rangee">
+      <div class="delais" id="delais-noter" role="group" aria-label="Revoir dans, en jours" hidden>
+        <button type="button" data-n="1" aria-pressed="false">+1</button><button type="button" data-n="7" aria-pressed="false">+7</button><button type="button" data-n="14" aria-pressed="false">+14</button><button type="button" data-n="30" aria-pressed="false">+30</button>
+      </div>
+      <div class="delais" id="aides" role="group" aria-label="Préciser la tâche">
+        <button type="button" data-role="date" aria-label="Choisir une date"><svg class="trait"><use href="#i-calendrier"/></svg></button><button type="button" data-role="rappel" aria-label="Choisir un rappel"><svg class="trait"><use href="#i-cloche"/></svg></button><button type="button" data-role="priorite" aria-label="Choisir une priorité"><svg class="trait"><use href="#i-drapeau"/></svg></button><button type="button" data-role="projet" aria-label="Choisir un projet">#</button><button type="button" data-role="etiquette" aria-label="Ajouter une étiquette">@</button>
+      </div>
+      <button type="button" id="garder" class="bouton fort" disabled>Ajouter</button>
+    </div>
+    <button type="button" id="ajout-eteint" class="eteints" hidden><span></span><b></b></button>
+    <p id="astuce" class="petit" hidden>demain 9h · tous les lundis · p1 · #projet · @étiquette</p>
+  </div>
+  <div id="ecoute" hidden>
+    <div id="onde" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p id="chrono" aria-live="off">0:00</p>
+    <div class="actions"><button type="button" id="abandon" class="bouton">Annuler</button><button type="button" id="arreter" class="bouton fort"><svg><use href="#i-stop"/></svg>Garder</button></div>
+  </div>
+  <p id="attente" class="petit" hidden></p>
+  <ul id="recents" class="lignes" aria-label="Ajoutées à l’instant"></ul>
+</dialog>
+
+<dialog id="fiche" class="feuille haute" aria-label="Idée">
+  <div class="tete-feuille"><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-bas"/></svg></button><span class="cote"><button type="button" id="fiche-joindre" class="rond" aria-label="Ajouter une image"><svg class="trait"><use href="#i-image"/></svg></button><button type="button" id="fiche-ok" class="bouton fort petit-bouton">OK</button></span></div>
+  <textarea id="fiche-texte" rows="4" aria-label="Texte de l’idée" placeholder="Ajouter un texte" maxlength="4000"></textarea>
+  <div id="fiche-images" class="images" role="group" aria-label="Images" hidden></div>
+  <button type="button" id="fiche-projet" class="puce"></button>
+  <p id="fiche-etat" class="petit"></p>
+  <div class="delais larges" id="delais-fiche" role="group" aria-label="Revoir dans, en jours">
+    <button type="button" data-n="1">+1</button><button type="button" data-n="7">+7</button><button type="button" data-n="14">+14</button><button type="button" data-n="30">+30</button>
+  </div>
+  <div class="pied-feuille">
+    <button type="button" id="fiche-revoir" class="bouton" hidden>La revoir maintenant</button>
+    <button type="button" id="fiche-tache" class="bouton"><svg class="trait"><use href="#i-fleche"/></svg>En faire une tâche</button>
+    <button type="button" id="fiche-voir-tache" class="bouton" hidden>Voir la tâche<svg class="trait"><use href="#i-suite"/></svg></button>
+    <button type="button" id="fiche-jeter" class="bouton"><svg class="trait"><use href="#i-corbeille"/></svg>Supprimer</button>
+    <button type="button" id="fiche-remettre" class="bouton" hidden>Remettre dans les idées</button>
+    <button type="button" id="fiche-effacer" class="bouton" hidden>Effacer pour de bon</button>
+  </div>
+</dialog>
+
+<dialog id="tache" class="feuille haute" aria-label="Tâche">
+  <div class="tete-feuille"><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-bas"/></svg></button><button type="button" id="tache-lieu" class="puce" aria-label="Déplacer"></button><button type="button" id="tache-ok" class="bouton fort petit-bouton">OK</button></div>
+  <div class="tache-tete"><button type="button" id="tache-coche" class="coche" aria-label="Terminer la tâche"><svg class="trait"><use href="#i-coche"/></svg></button><textarea id="tache-titre" rows="1" aria-label="Titre de la tâche" maxlength="500" enterkeyhint="done"></textarea></div>
+  <textarea id="tache-note" rows="1" placeholder="Description" aria-label="Description" maxlength="4000"></textarea>
+  <div id="tache-images" class="images" role="group" aria-label="Images de l’idée" hidden></div>
+  <ul class="lignes reglables">
+    <li><button type="button" class="ligne" id="tache-date"><svg class="trait"><use href="#i-calendrier"/></svg><span class="l1">Date</span><span class="valeur entier" id="tache-date-v"></span></button></li>
+    <li><button type="button" class="ligne" id="tache-heure" aria-expanded="false" aria-controls="tache-heure-zone"><svg class="trait"><use href="#i-horloge"/></svg><span class="l1">Heure</span><span class="valeur" id="tache-heure-v"></span></button></li>
+    <li id="tache-heure-zone" hidden></li>
+    <li id="tache-rappel-ligne"><button type="button" class="ligne" id="tache-rappel"><svg class="trait"><use href="#i-cloche"/></svg><span class="l1">Rappel</span><span class="valeur" id="tache-rappel-v"></span></button><button type="button" id="tache-eteint" class="eteints" hidden><span></span><b></b></button></li>
+    <li><div class="ligne"><svg class="trait"><use href="#i-drapeau"/></svg><span class="l1">Priorité</span><span class="priorites" id="tache-priorite" role="group" aria-label="Priorité"><button type="button" data-p="1">P1</button><button type="button" data-p="2">P2</button><button type="button" data-p="3">P3</button><button type="button" data-p="4">P4</button></span></div></li>
+    <li><div class="ligne"><svg class="trait"><use href="#i-etiquette"/></svg><div class="puces dans-ligne"><span class="contenu" id="tache-etiquettes"></span><label class="puce sans"><input id="tache-etiquette" placeholder="étiquette" aria-label="Ajouter une étiquette" maxlength="30" autocomplete="off" autocapitalize="none" enterkeyhint="done"></label></div></div></li>
+    <li id="tache-propose"></li>
+  </ul>
+  <h2 class="lab" id="tache-sous-titre">Sous-tâches<span class="compte" id="tache-sous-compte"></span></h2>
+  <ul class="taches" id="tache-sous" aria-labelledby="tache-sous-titre"></ul>
+  <form id="tache-sous-ajout" class="ajout"><input name="titre" placeholder="Sous-tâche" aria-label="Nouvelle sous-tâche" maxlength="500" autocomplete="off" enterkeyhint="done"><button class="bouton petit-bouton">Ajouter</button></form>
+  <div class="pied-feuille">
+    <button type="button" id="tache-mere" class="bouton" hidden><svg class="trait"><use href="#i-avant"/></svg><span></span></button>
+    <button type="button" id="tache-idee" class="bouton" hidden>Vient d’une idée<svg class="trait"><use href="#i-suite"/></svg></button>
+    <div class="actions"><button type="button" id="tache-copie" class="bouton"><svg class="trait"><use href="#i-copie"/></svg>Dupliquer</button><button type="button" id="tache-jeter" class="bouton"><svg class="trait"><use href="#i-corbeille"/></svg>Supprimer</button></div>
+  </div>
+</dialog>
+
+<dialog id="voir" aria-label="Image en grand">
+  <div id="voir-piste"></div>
+  <button type="button" id="voir-oter" class="rond" aria-label="Retirer l’image"><svg class="trait"><use href="#i-corbeille"/></svg></button><p id="voir-rang" aria-live="polite"></p><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button>
+  <button type="button" id="voir-avant" class="rond" aria-label="Image précédente"><svg class="trait"><use href="#i-avant"/></svg></button><button type="button" id="voir-apres" class="rond" aria-label="Image suivante"><svg class="trait"><use href="#i-suite"/></svg></button>
+</dialog>
+
+<dialog id="planifier" class="feuille haute" aria-label="Date">
+  <div class="tete-feuille"><h2 id="plan-titre">Date</h2><button type="button" id="plan-ok" class="bouton fort petit-bouton">OK</button></div>
+  <label class="recherche"><svg class="trait"><use href="#i-crayon"/></svg><input id="plan-texte" placeholder="demain 9h, lundi, le 15…" aria-label="Écrire une date" autocomplete="off" autocapitalize="none" enterkeyhint="done" maxlength="80"></label>
+  <p id="plan-lu" class="petit" hidden></p>
+  <ul class="lignes" id="plan-rapides"></ul>
+  <div class="mois"><h3 id="plan-mois"></h3><button type="button" id="plan-avant" class="rond" aria-label="Mois d’avant"><svg class="trait"><use href="#i-avant"/></svg></button><button type="button" id="plan-apres" class="rond" aria-label="Mois d’après"><svg class="trait"><use href="#i-suite"/></svg></button></div>
+  <div class="grille" id="plan-jours" role="group" aria-label="Jours du mois"></div>
+  <ul class="lignes reglables" id="plan-plus">
+    <li><button type="button" class="ligne" id="plan-heure" aria-expanded="false" aria-controls="plan-heure-zone"><svg class="trait"><use href="#i-horloge"/></svg><span class="l1">Heure</span><span class="valeur" id="plan-heure-v"></span></button></li>
+    <li id="plan-heure-zone" hidden></li>
+    <li id="plan-rappel-ligne"><button type="button" class="ligne" id="plan-rappel"><svg class="trait"><use href="#i-cloche"/></svg><span class="l1">Rappel</span><span class="valeur" id="plan-rappel-v"></span></button><button type="button" id="plan-eteint" class="eteints" hidden><span></span><b></b></button></li>
+    <li><button type="button" class="ligne" id="plan-repete"><svg class="trait"><use href="#i-repete"/></svg><span class="l1">Répéter</span><span class="valeur entier" id="plan-repete-v"></span><span class="l2 entier" id="plan-repete-dates"></span></button></li>
+  </ul>
+</dialog>
+
+<dialog id="rappel" class="feuille" aria-labelledby="rappel-titre">
+  <div class="tete-feuille"><h2 id="rappel-titre">Rappel</h2><button type="button" id="rappel-ok" class="bouton fort petit-bouton">OK</button></div>
+  <button type="button" id="rappel-eteint" class="eteints" hidden><span></span><b></b></button>
+  <button type="button" id="rappel-heure" class="ligne" hidden><svg class="trait"><use href="#i-horloge"/></svg><span class="l1">Choisir une heure</span><span class="l2">La tâche prévient à cette heure</span><svg class="trait fin"><use href="#i-suite"/></svg></button>
+  <ul class="lignes" id="rappel-choix" aria-label="Quand prévenir"></ul>
+  <label class="recherche"><svg class="trait"><use href="#i-crayon"/></svg><input id="rappel-texte" aria-label="Écrire un rappel" autocomplete="off" autocapitalize="none" enterkeyhint="done" maxlength="60"></label>
+  <p id="rappel-mot" class="petit" role="status" hidden></p>
+</dialog>
+
+<dialog id="repete" class="feuille" aria-label="Répéter">
+  <div class="tete-feuille"><h2>Répéter</h2><button type="button" id="repete-ok" class="bouton fort petit-bouton">OK</button></div>
+  <ul class="lignes" id="repete-choix"></ul>
+</dialog>
+
+<dialog id="perso" class="feuille haute" aria-label="Personnaliser la répétition">
+  <div class="tete-feuille"><h2>Personnaliser</h2><button type="button" id="perso-ok" class="bouton fort petit-bouton">OK</button></div>
+  <div id="perso-resume" role="status"><p id="perso-phrase"></p><p id="perso-dates"></p></div>
+  <div class="bloc">
+    <div class="ligne-libre"><span class="l1" id="perso-tous">Tous les</span><span class="pas"><button type="button" class="rond" id="perso-moins" aria-label="Moins">−</button><b id="perso-n">1</b><button type="button" class="rond" id="perso-plus" aria-label="Plus">+</button></span></div>
+    <div class="puces egales" id="perso-unite" role="group" aria-label="Rythme"><button type="button" class="puce" data-u="j">Jour</button><button type="button" class="puce" data-u="s">Semaine</button><button type="button" class="puce" data-u="m">Mois</button><button type="button" class="puce" data-u="a">Année</button></div>
+    <div class="semaine" id="perso-jours" role="group" aria-label="Jours de la semaine"><button type="button" data-j="1" aria-label="Lundi">L</button><button type="button" data-j="2" aria-label="Mardi">M</button><button type="button" data-j="3" aria-label="Mercredi">M</button><button type="button" data-j="4" aria-label="Jeudi">J</button><button type="button" data-j="5" aria-label="Vendredi">V</button><button type="button" data-j="6" aria-label="Samedi">S</button><button type="button" data-j="7" aria-label="Dimanche">D</button></div>
+    <div id="perso-mois" class="bloc">
+      <div class="puces egales" id="perso-place" role="group" aria-label="Jour du mois"><button type="button" class="puce" data-place="numero">Un numéro</button><button type="button" class="puce" data-place="rang">Premier, dernier…</button></div>
+      <div class="grille serree" id="perso-numeros" role="group" aria-label="Numéros du mois"></div>
+      <div id="perso-rang" class="bloc">
+        <div class="puces egales" id="perso-rg" role="group" aria-label="Rang"><button type="button" class="puce" data-rg="1">1er</button><button type="button" class="puce" data-rg="2">2e</button><button type="button" class="puce" data-rg="3">3e</button><button type="button" class="puce" data-rg="4">4e</button><button type="button" class="puce" data-rg="-1">Dernier</button></div>
+        <div class="puces egales" id="perso-quoi" role="group" aria-label="Jour"><button type="button" class="puce" data-quoi="j">Jour</button><button type="button" class="puce" data-quoi="0">Jour ouvré</button></div>
+        <p class="petit" id="perso-ouvre" hidden>Du lundi au vendredi, jours fériés compris.</p>
+        <div class="semaine" id="perso-quel" role="group" aria-label="Jour de la semaine"><button type="button" data-quoi="1" aria-label="Lundi">L</button><button type="button" data-quoi="2" aria-label="Mardi">M</button><button type="button" data-quoi="3" aria-label="Mercredi">M</button><button type="button" data-quoi="4" aria-label="Jeudi">J</button><button type="button" data-quoi="5" aria-label="Vendredi">V</button><button type="button" data-quoi="6" aria-label="Samedi">S</button><button type="button" data-quoi="7" aria-label="Dimanche">D</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bloc"><h3 class="lab">Compter depuis</h3><div class="puces egales" id="perso-depuis" role="group" aria-label="Compter depuis"><button type="button" class="puce" data-depuis="prevue">La date prévue</button><button type="button" class="puce" data-depuis="fait">Le jour où c’est fait</button></div></div>
+  <div class="bloc"><h3 class="lab">Fin</h3><div class="puces egales" id="perso-fin" role="group" aria-label="Fin"><button type="button" class="puce" data-fin="">Jamais</button><button type="button" class="puce" data-fin="date">À une date</button><button type="button" class="puce" data-fin="fois">Nombre de fois</button></div>
+    <div class="ligne-libre" id="perso-fois"><span class="l1">Encore</span><span class="pas"><button type="button" class="rond" id="perso-reste-moins" aria-label="Moins">−</button><b id="perso-reste">5 fois</b><button type="button" class="rond" id="perso-reste-plus" aria-label="Plus">+</button></span></div>
+    <div id="perso-date"><div class="mois"><h3 id="perso-mois-nom"></h3><button type="button" id="perso-avant" class="rond" aria-label="Mois d’avant"><svg class="trait"><use href="#i-avant"/></svg></button><button type="button" id="perso-apres" class="rond" aria-label="Mois d’après"><svg class="trait"><use href="#i-suite"/></svg></button></div><div class="grille" id="perso-cases" role="group" aria-label="Dernier jour"></div></div>
+  </div>
+</dialog>
+
+<dialog id="filtre" class="feuille haute" aria-label="Filtre">
+  <div class="tete-feuille"><h2>Filtre</h2><button type="button" id="filtre-ok" class="bouton fort petit-bouton">Enregistrer</button></div>
+  <input id="filtre-nom" class="champ-simple" placeholder="Nom du filtre" aria-label="Nom du filtre" maxlength="40" autocomplete="off">
+  <input id="filtre-texte" class="champ-simple" placeholder="p1 &amp; #projet" aria-label="Ce que le filtre montre" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false">
+  <div id="filtre-propose"></div>
+  <p id="filtre-lu" class="petit" role="status"></p>
+  <div class="puces" id="filtre-aides" role="group" aria-label="Ajouter au filtre"></div>
+  <p class="petit">« &amp; » et · « | » ou · « ! » sauf · « , » une autre liste</p>
+  <button type="button" id="filtre-oter" class="bouton" hidden>Supprimer ce filtre</button>
+</dialog>
+
+<dialog id="choix" class="feuille" aria-label="Choisir">
+  <div class="tete-feuille"><h2 id="choix-titre">Projet</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <p id="choix-note" class="petit" hidden></p>
+  <ul id="choix-liste" class="lignes"></ul>
+</dialog>
+
+<dialog id="nom" class="feuille dessus" aria-label="Nom">
+  <div class="tete-feuille"><h2 id="nom-titre">Nom</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <form id="nom-form" class="ajout"><input id="nom-champ" aria-label="Nom" maxlength="60" autocomplete="off" enterkeyhint="done"><button class="bouton fort petit-bouton">OK</button></form>
+  <div id="nom-propose"></div>
+</dialog>
+
+<dialog id="projet" class="feuille haute" aria-label="Projet">
+  <div class="tete-feuille"><h2 id="projet-titre">Projet</h2><button type="button" id="projet-ok" class="bouton fort petit-bouton">Enregistrer</button></div>
+  <input id="projet-nom" class="champ-simple" placeholder="Nom du projet" aria-label="Nom du projet" maxlength="40" autocomplete="off">
+  <input id="projet-mots" class="champ-simple" placeholder="mots-clés, séparés par des virgules" aria-label="Mots-clés, séparés par des virgules" autocapitalize="none" autocomplete="off">
+  <p class="petit">Une idée ou une tâche qui contient un de ces mots va dans ce projet.</p>
+  <p id="projet-avis" class="petit" role="status" hidden></p>
+  <ul class="lignes reglables">
+    <li><button type="button" class="ligne" id="projet-parent"><svg class="trait"><use href="#i-dossier"/></svg><span class="l1">Sous-projet de</span><span class="valeur" id="projet-parent-v"></span></button></li>
+    <li><div class="ligne"><svg class="trait"><use href="#i-etoile"/></svg><span class="l1">Favori</span><button type="button" class="bascule" id="projet-favori" role="switch" aria-checked="false" aria-label="Projet favori, montré dans Parcourir"></button></div></li>
+    <li id="projet-actif-ligne"><div class="ligne"><svg class="trait"><use href="#i-boite"/></svg><span class="l1">Actif</span><button type="button" class="bascule" id="projet-actif" role="switch" aria-checked="true" aria-label="Projet actif, proposé dans les listes"></button></div></li>
+  </ul>
+  <button type="button" id="projet-oter" class="bouton" hidden>Supprimer ce projet</button>
+</dialog>
+
+<dialog id="importer" class="feuille haute" aria-labelledby="importer-titre">
+  <div class="tete-feuille"><h2 id="importer-titre">Depuis Todoist</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button><button type="button" id="importer-ok" class="bouton fort petit-bouton" hidden>Ajouter</button></div>
+  <div id="importer-choix">
+    <ol class="etapes">
+      <li>Sur un ordinateur, ouvre un projet dans Todoist.</li>
+      <li>Trois points en haut à droite, «&nbsp;Importer et exporter&nbsp;», puis «&nbsp;Exporter au format CSV&nbsp;».</li>
+      <li>Choisis ici le fichier, ou plusieurs à la fois<span class="sur-ordi">. Tu peux aussi les glisser dans cette fenêtre</span>.</li>
+    </ol>
+    <p class="petit">Avec un compte payant, «&nbsp;Paramètres&nbsp;» puis «&nbsp;Sauvegardes&nbsp;» donne tous les projets dans un seul ZIP.</p>
+    <button type="button" id="importer-fichiers" class="bouton fort">Choisir les fichiers</button>
+    <input type="file" id="importer-champ" accept=".csv,.zip,text/csv,application/zip" multiple hidden>
+    <p id="importer-avis" class="petit" role="status" hidden></p>
+    <p class="petit">Rien n’est ajouté avant que tu aies tout vu. Taskk n’est pas affilié à Todoist.</p>
+  </div>
+  <div id="importer-apercu" hidden>
+    <p id="importer-compte" class="petit" role="status"></p>
+    <div class="segments fins" id="importer-filtre" role="group" aria-label="Montrer"><button type="button" data-montrer="tout" aria-pressed="true">Tout</button><button type="button" data-montrer="doutes" aria-pressed="false">À vérifier</button></div>
+    <div id="importer-liste"></div>
+    <button type="button" id="importer-autres" class="lien">Choisir d’autres fichiers</button>
+  </div>
+</dialog>
+
+<dialog id="reglages" class="feuille" aria-label="Réglages">
+  <div class="tete-feuille"><h2 id="reglages-titre">Réglages</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <div id="reglages-accueil">
+    <ul class="lignes">
+      <li><button type="button" id="export-texte" class="ligne"><span class="l1">Exporter idées et tâches</span><span class="l2">Un fichier texte, lisible partout</span></button></li>
+      <li><button type="button" id="export-json" class="ligne"><span class="l1">Sauvegarde complète</span><span class="l2">Un fichier JSON, avec l’historique</span></button></li>
+      <li><button type="button" id="importer-ouvrir" class="ligne"><span class="l1">Importer depuis Todoist</span><span class="l2">Une sauvegarde ou des projets en CSV</span></button></li>
+    </ul>
+    <div id="reglage-rappels"><h3 class="lab" id="rappels-titre">Rappels</h3>
+      <p id="rappels-note" class="petit">Une notification à l’heure de tes tâches.</p>
+      <p id="rappels-mot" class="petit" role="status" hidden></p>
+      <button type="button" id="rappels-activer" class="bouton fort" hidden>Activer les rappels</button>
+      <div id="rappels-actifs" hidden>
+        <div class="ligne"><span class="l1">Sur cet appareil</span><button type="button" class="bascule" id="rappels-bascule" role="switch" aria-checked="true" aria-label="Rappels sur cet appareil"></button></div>
+      </div>
+      <button type="button" class="ligne" id="rappels-defaut"><span class="l1">Rappel par défaut</span><span class="valeur mis" id="rappels-defaut-v"></span></button>
+      <button type="button" id="rappels-essai" class="lien" hidden>Envoyer un essai</button>
+    </div>
+    <div id="reglage-fuseau"><h3 class="lab">Heure</h3>
+      <button type="button" class="ligne" id="fuseau-ligne"><span class="l1">Fuseau</span><span class="valeur mis" id="fuseau-v"></span></button>
+    </div>
+    <div id="reglage-agenda"><h3 class="lab">Agenda</h3>
+      <button type="button" class="ligne" id="agendas-ligne"><span class="l1">Google Agenda</span><span class="valeur mis" id="agendas-v"></span></button>
+    </div>
+    <div id="reglage-ia"><h3 class="lab">IA</h3>
+      <button type="button" class="ligne" id="ia-ligne"><span class="l1">Connecter une IA</span><span class="valeur mis" id="ia-v"></span></button>
+      <button type="button" class="ligne" id="ia-changes-ligne" hidden><span class="l1">Ce que l’IA a changé</span></button>
+    </div>
+    <div id="reglage-mode"><h3 class="lab" id="mode-titre">Apparence</h3>
+      <div class="segments" id="modes" role="group" aria-labelledby="mode-titre"><button type="button" data-mode="auto" aria-pressed="true">Automatique</button><button type="button" data-mode="clair" aria-pressed="false">Clair</button><button type="button" data-mode="sombre" aria-pressed="false">Noir</button></div>
+    </div>
+    <div id="reglage-couleur"><h3 class="lab" id="couleur-titre">Couleur</h3><div id="couleurs" class="pastilles" role="group" aria-labelledby="couleur-titre"></div></div>
+    <div id="reglage-icone"><h3 class="lab" id="icone-titre">Icône</h3>
+      <div id="icones" class="icones" role="group" aria-labelledby="icone-titre"></div>
+      <p id="icone-note" class="petit">Pour la voir sur ton écran d’accueil, retire l’app et remets-la.</p>
+      <button type="button" id="icone-comment" class="lien" aria-expanded="false" aria-controls="icone-suite">Comment faire</button>
+      <div id="icone-suite" hidden>
+        <ol id="icone-etapes" class="etapes">
+          <li>Attends « À jour » en bas de cette page.</li>
+          <li>Garde ton code d’accès sous la main.</li>
+          <li>Colle ce lien dans Safari et suis les étapes.<button type="button" id="icone-lien" class="bouton">Copier le lien</button></li>
+          <li>Dans la nouvelle app, réactive les rappels.</li>
+        </ol>
+      </div>
+    </div>
+    <p id="synchro" class="petit"></p>
+    <form method="post" action="/deconnexion" id="sortir"><p id="sortir-mot" class="petit" role="alert" hidden></p><button class="bouton">Se déconnecter</button></form>
+  </div>
+</dialog>
+
+<dialog id="agendas" class="feuille" aria-labelledby="agendas-titre">
+  <div class="tete-feuille"><h2 id="agendas-titre">Google Agenda</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <ul id="agendas-liste" class="lignes"></ul>
+  <div id="agendas-suite" hidden>
+    <div class="ligne"><span class="l1" id="agendas-auj-nom">Montrer dans Aujourd’hui</span><button type="button" class="bascule" id="agendas-auj" role="switch" aria-checked="true" aria-labelledby="agendas-auj-nom"></button></div>
+    <p class="petit">Un changement fait dans Google Agenda peut mettre plusieurs heures à arriver ici : c’est Google qui décide.</p>
+    <button type="button" id="agendas-relire" class="lien">Relire maintenant</button>
+  </div>
+  <button type="button" id="agendas-autre" class="bouton" hidden>Ajouter un autre agenda</button>
+  <form id="agendas-form" novalidate>
+    <h3 class="lab">Ajouter un agenda</h3>
+    <input id="agendas-adresse" class="champ-simple" type="text" inputmode="url" placeholder="Adresse secrète au format iCal" aria-label="Adresse secrète au format iCal" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="800" enterkeyhint="done">
+    <input id="agendas-nom" class="champ-simple" type="text" placeholder="Nom (facultatif)" aria-label="Nom de l’agenda" autocomplete="off" maxlength="40" enterkeyhint="done">
+    <button class="bouton fort" id="agendas-garder">Ajouter</button>
+    <button type="button" id="agendas-comment" class="lien" aria-expanded="false" aria-controls="agendas-guide">Où trouver l’adresse</button>
+    <ol id="agendas-guide" class="etapes" hidden>
+      <li>Sur un ordinateur, ouvre Taskk et Google Agenda.</li>
+      <li>En haut à droite : la roue dentée, puis <b>Paramètres</b>.</li>
+      <li>À gauche, sous « Paramètres de mes agendas », clique sur ton agenda, puis <b>Intégrer l’agenda</b>.</li>
+      <li>Copie l’<b>Adresse secrète au format iCal</b> et colle-la dans Taskk.</li>
+    </ol>
+    <p id="agendas-garde" class="petit" hidden>Ne donne cette adresse à personne : elle montre tout l’agenda.</p>
+  </form>
+  <p id="agendas-plein" class="petit" hidden>Quatre agendas au plus. Retires-en un pour en ajouter un autre.</p>
+  <p id="agendas-mot" class="petit echec" role="alert" hidden></p>
+</dialog>
+<dialog id="ia" class="feuille" aria-labelledby="ia-titre">
+  <div class="tete-feuille"><h2 id="ia-titre">Connecter une IA</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <div id="ia-code" hidden>
+    <p>Ton code d’accès a changé. Les IA déjà connectées gardent leur accès.</p>
+    <div class="actions"><button type="button" class="bouton" id="ia-code-garder">Garder</button><button type="button" class="bouton" id="ia-code-couper">Tout couper</button></div>
+  </div>
+  <ul id="ia-liste" class="lignes" hidden></ul>
+  <button type="button" id="ia-tout" class="lien" hidden>Tout couper</button>
+  <button type="button" id="ia-autre" class="bouton" hidden>Connecter une autre IA</button>
+  <form id="ia-form" novalidate hidden>
+    <h3 class="lab" id="ia-neuf" hidden>Nouvel accès</h3>
+    <p id="ia-ou" class="petit">Fais-le plutôt sur ton ordinateur : ce qu’il faudra coller ne s’affiche qu’une fois.</p>
+    <div class="segments" id="ia-choix" role="group" aria-label="Ton IA"><button type="button" data-ia="claude" aria-pressed="true">Claude Code</button><button type="button" data-ia="codex" aria-pressed="false">Codex</button><button type="button" data-ia="cursor" aria-pressed="false">Cursor</button><button type="button" data-ia="autre" aria-pressed="false">Autre</button></div>
+    <h3 class="lab">Nom</h3>
+    <input id="ia-nom" class="champ-simple" type="text" placeholder="Nom de l’accès" aria-label="Nom de l’accès" autocomplete="off" maxlength="40" enterkeyhint="done">
+    <h3 class="lab">Droits</h3>
+    <div class="segments" id="ia-droit" role="group" aria-label="Ce qu’elle peut faire"><button type="button" data-droit="modifier" aria-pressed="true">Lire et modifier</button><button type="button" data-droit="lire" aria-pressed="false">Lecture seule</button></div>
+    <p id="ia-peut" class="petit"></p>
+    <button class="bouton fort" id="ia-creer">Créer l’accès</button>
+  </form>
+  <p id="ia-mot" class="petit echec" role="alert" hidden></p>
+</dialog>
+<dialog id="ia-cle" class="feuille" aria-labelledby="ia-cle-titre">
+  <div class="tete-feuille"><h2 id="ia-cle-titre"></h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <ol id="ia-etapes" class="etapes"></ol>
+  <div id="ia-blocs"></div>
+  <p class="petit" id="ia-garde"></p>
+  <p id="ia-cle-mot" class="petit echec" role="alert" hidden></p>
+  <button type="button" class="bouton" id="ia-cle-fini">C’est fait</button>
+</dialog>
+<dialog id="ia-changes" class="feuille haute" aria-labelledby="ia-changes-titre">
+  <div class="tete-feuille"><h2 id="ia-changes-titre">Ce que l’IA a changé</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <p id="ia-faits-mot" class="petit" role="alert" hidden></p>
+  <ul id="ia-faits" class="lignes"></ul>
+  <p id="ia-faits-rien" class="petit" hidden>Rien pour l’instant.</p>
+  <button type="button" id="ia-faits-suite" class="lien" hidden>Voir plus</button>
+</dialog>
+<dialog id="rdv" class="feuille" aria-labelledby="rdv-nom">
+  <div class="tete-feuille"><h2 id="rdv-nom"></h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <p id="rdv-quand"></p>
+  <p id="rdv-lieu"></p>
+  <a id="rdv-visio" class="bouton" target="_blank" rel="noopener noreferrer">Rejoindre la visio</a>
+  <p id="rdv-note"></p>
+  <p id="rdv-agenda" class="petit"></p>
+</dialog>
+<dialog id="fuseau" class="feuille haute" aria-labelledby="fuseau-titre">
+  <div class="tete-feuille"><h2 id="fuseau-titre">Fuseau</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
+  <p class="petit">Une tâche de 9 h reste à 9 h, là où tu es.</p>
+  <label class="recherche"><svg class="trait"><use href="#i-loupe"/></svg><input id="fuseau-ville" type="search" placeholder="Ville ou pays" aria-label="Chercher une ville ou un pays" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></label>
+  <ul id="fuseau-liste" class="lignes"></ul>
+  <p id="fuseau-rien" class="petit" role="status" hidden>Pas trouvé. Essaie une grande ville voisine.</p>
+</dialog>
+</body>
+</html>

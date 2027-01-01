@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+{{teintes}}
+<title>Taskk</title>
+<link rel="icon" href="{{icone}}"><link rel="apple-touch-icon" href="{{icone}}"><link rel="manifest" href="{{manifeste}}">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Taskk">
+<style nonce="{{nonce}}">
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url("/geist.woff2") format("woff2")}
+:root{--fond:#000;--encre:#fbfbfb;--doux:#aaa;--bord:#5d5d5d;--filet:#262626;--eteint:#7e7e7e;--survol:#171717;--non:#ff4138}
+@media {{clair}}{:root{--fond:#fafafa;--encre:#0f0f0f;--doux:#525252;--bord:#8c8c8c;--filet:#dedede;--eteint:#6c6c6c;--survol:#efefef;--non:#e70a26}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--fond)}
+body{background:var(--fond);color:var(--encre);font:500 17px/1.3 "Geist",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;min-height:100dvh;display:grid;place-items:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+::selection{background:color-mix(in oklab,var(--encre) 28%,transparent)}
+.bande{position:fixed;inset:0 0 auto;height:12px;background:var(--fond)}
+main{width:100%;max-width:340px}
+img{width:72px;height:72px;border-radius:17px;display:block;margin:0 0 22px;box-shadow:0 0 0 1px var(--filet)}
+h1{font-size:28px;line-height:34px;font-weight:560;letter-spacing:-.025em}
+p{font-size:15px;line-height:20px;font-weight:400;letter-spacing:0;color:var(--doux);text-wrap:pretty}
+h1+p{margin-top:6px}
+form{display:grid;gap:28px;margin-top:28px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--doux)}
+.lab small{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
+.champ{position:relative;margin-top:10px}
+input{display:block;width:100%;height:54px;border:0;border-radius:27px;background:none;box-shadow:inset 0 0 0 1px var(--bord);color:inherit;font:inherit;font-size:17px;letter-spacing:0;padding:0 22px;caret-color:var(--encre);outline:none}
+input::placeholder{color:var(--eteint);opacity:1}
+input:focus-visible{box-shadow:inset 0 0 0 1.5px var(--encre)}
+#code{padding-right:84px}
+.champ+p{margin-top:8px}
+.champ+p.non,#avis{color:var(--non)}
+#avis{margin-top:12px}
+.cache{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+button,.bouton{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+#voir{position:absolute;inset:5px 6px 5px auto;padding:0 16px;border-radius:22px;font-size:15px;font-weight:500;letter-spacing:0;color:var(--doux)}
+.bouton{display:grid;place-items:center;width:100%;height:54px;border-radius:27px;background:var(--encre);color:var(--fond);font-weight:600;text-decoration:none}
+.bouton.contour{background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--bord)}
+.bouton:active{transform:scale(.97)}
+.bouton:disabled{opacity:.5;cursor:default}
+button:focus-visible,.bouton:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+.pastilles{display:flex;justify-content:space-between;margin:4px -8px -8px}
+.pastille{flex:1 0 0;min-width:0;max-width:46px;height:48px;display:grid;place-items:center}
+.pastille i{width:26px;height:26px;border-radius:50%;background:var(--sombre)}
+@media {{clair}}{.pastille i{background:var(--clair)}}
+.pastille[aria-checked="true"] i{outline:2px solid var(--encre);outline-offset:3px}
+.pastille:focus-visible{outline-offset:-2px;border-radius:14px}
+{{couleurs}}
+ol{list-style:none;counter-reset:n;padding:0;margin:22px 0 28px;display:grid;gap:16px}
+li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;font-weight:400;line-height:22px;letter-spacing:0;text-wrap:pretty}
+li::before{content:counter(n);color:var(--doux);font-variant-numeric:tabular-nums}
+b{font-weight:600}
+li small{display:block;margin-top:4px;font-size:15px;line-height:20px;color:var(--doux)}
+#mort .bouton{margin:28px 0 14px}
+#fuseau{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-4px 0 14px;font-variant-numeric:tabular-nums}
+#changer{flex:none;min-height:44px;margin:-12px 0;padding:0 0 0 12px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--encre);text-decoration:underline;text-decoration-color:var(--bord);text-underline-offset:3px}
+#fuseau-choix{margin-bottom:28px}
+#villes{margin:8px -12px 0}
+#villes button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:50px;padding:6px 12px;border-radius:14px;text-align:left;line-height:20px;letter-spacing:0}
+#villes button:focus-visible{outline-offset:-2px}
+#villes small{grid-row:2;font-size:13px;line-height:17px;font-weight:400;color:var(--doux)}
+#villes i{grid-area:1/2/3;font-style:normal;font-size:15px;font-weight:400;color:var(--doux);font-variant-numeric:tabular-nums}
+#villes p{padding:8px 12px}
+/* Un ordinateur : les mots à gauche, ce qu'on remplit à droite, et tout tient sans défiler. La même règle que le grand écran de l'app. */
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+body{font-size:15px;padding:32px}
+main:not(:has(#mort:not([hidden]))){max-width:724px}
+#choix,#pret{display:grid;grid-template-columns:300px 340px;column-gap:84px;align-items:start}
+img{width:64px;height:64px;border-radius:15px}
+form{margin-top:0;gap:24px}
+input,.bouton{height:44px;border-radius:22px;font-size:15px}
+input{padding:0 18px}
+#code{padding-right:72px}
+#voir{inset:4px 4px 4px auto;padding:0 14px;border-radius:18px;font-size:14px}
+#voir:hover,#changer:hover{color:var(--encre);text-decoration-color:currentColor}
+#voir:hover,#villes button:hover{background:var(--survol)}
+.bouton.contour:hover{background:var(--survol)}
+.champ{margin-top:8px}
+.champ+p,#fuseau,#changer{font-size:14px}
+#villes button{min-height:42px;border-radius:9px}
+ol{margin-top:4px}
+li small{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="bande" aria-hidden="true"></div>
+<main>
+  <section id="choix" hidden>
+    <div><img src="{{icone}}" alt="" width="72" height="72">
+    <h1 id="titre">Bienvenue</h1>
+    <p id="mot">Choisis le code qui ouvrira l’app sur tous tes appareils. Personne d’autre ne le connaît.</p></div>
+    <form id="form" novalidate>
+      <input class="cache" type="text" name="nom" value="Taskk" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+      <div><label class="lab" for="code">Code d’accès</label>
+        <div class="champ"><input id="code" type="password" name="code" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" aria-describedby="code-mot" required><button type="button" id="voir" aria-pressed="false" aria-label="Voir le code">Voir</button></div>
+        <p id="code-mot" aria-live="polite">8 caractères au moins, de préférence deux mots.</p></div>
+      <div class="neuf"><label class="lab" for="prenom">Prénom<small>Facultatif</small></label><div class="champ"><input id="prenom" type="text" name="prenom" autocomplete="given-name" maxlength="40"></div></div>
+      <div class="neuf"><span class="lab" id="couleur-titre">Couleur</span><div class="pastilles" role="radiogroup" aria-labelledby="couleur-titre">{{pastilles}}</div></div>
+      <div class="neuf"><label class="lab" for="projets">Premiers projets<small>Facultatif</small></label><div class="champ"><input id="projets" type="text" name="projets" autocomplete="off" maxlength="500" placeholder="Boutique, Maison, Perso"></div></div>
+      <div><div class="neuf" id="ou-tu-es" hidden><p id="fuseau"><span></span><button type="button" id="changer" aria-label="Changer de fuseau horaire">Changer</button></p>
+        <div id="fuseau-choix" hidden><label class="lab" for="ville">Fuseau</label><div class="champ"><input id="ville" type="text" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Ville ou pays"></div><div id="villes" aria-live="polite"></div></div></div>
+        <button class="bouton" id="ok">Commencer</button><p id="avis" role="alert" hidden></p></div>
+    </form>
+  </section>
+  <section id="pret" hidden>
+    <div><img src="{{icone}}" alt="" width="72" height="72">
+    <h1>C’est prêt</h1>
+    <p id="ou"></p></div>
+    <div><ol id="etapes"></ol>
+    <a class="bouton" id="entrer" href="/">Ouvrir Taskk</a></div>
+  </section>
+  <section id="mort" hidden>
+    <img src="{{icone}}" alt="" width="72" height="72">
+    <h1>Taskk</h1>
+    <p id="mort-mot"></p>
+    <a class="bouton" id="mort-entrer" href="/connexion">Entrer mon code</a>
+    <p id="mort-suite">Code oublié ? Dis à ton IA : « J’ai oublié mon code Taskk ».</p>
+  </section>
+  <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
+</main>
+<script nonce="{{nonce}}">
+(() => {
+  // Le lien porte son jeton après le « # » : il n'est jamais envoyé au chargement ni écrit dans un journal. On l'efface de l'adresse aussitôt.
+  const $ = (s) => document.querySelector(s), jeton = location.hash.slice(1); if (jeton) history.replaceState(null, "", "/bienvenue");
+  const montrer = (id) => { for (const s of ["choix", "pret", "mort"]) $("#" + s).hidden = s !== id; scrollTo(0, 0); };
+  const poster = async (c) => { const r = await fetch("/bienvenue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(c) }); return r.json(); };
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), android = /Android/.test(navigator.userAgent), mac = !ios && /Mac/.test(navigator.platform), safari = mac && /Version\/[\d.]+.*Safari/.test(navigator.userAgent);
+  let neuf = true, couleur = "rouge", fuseau = null;   // fuseau : { id, nom }, celui de cet appareil, puis celui qu'on choisit
+
+  function mort(installee) {
+    if (installee && jeton && (ios || android)) return pret();   // le code est déjà choisi, sur l'ordinateur par exemple : ce téléphone n'a plus qu'à poser l'app
+    $("#mort-mot").textContent = installee ? (jeton ? "Ce lien a déjà servi ou a expiré." : "Ton app est déjà prête.") : jeton ? "Ce lien a expiré. Dis à ton IA : « Donne-moi un nouveau lien Taskk »." : "Scanne le QR code affiché à la fin de l’installation. Perdu ? Dis à ton IA : « Donne-moi un nouveau lien Taskk ».";
+    $("#mort-entrer").hidden = $("#mort-suite").hidden = !installee; montrer("mort");
+  }
+  // Après le code : ajouter l'app à l'écran d'accueil, selon l'appareil.
+  function pret() {
+    const li = (...l) => l.map((x) => `<li><span>${x}</span></li>`).join(""), rappels = ios || android ? "Active les rappels : <b>Parcourir</b>, <b>Réglages</b>, <b>Activer les rappels</b>." : "Active les rappels : <b>Réglages</b>, en bas à gauche, puis <b>Activer les rappels</b>.";
+    $("#ou").textContent = !neuf ? "Ton nouveau code est enregistré. Il te sera demandé sur tes autres appareils." : ios || android ? "Reste à poser l’app sur ton écran d’accueil." : mac ? "Reste à poser l’app dans le Dock." : "Reste à installer l’app sur cet ordinateur.";
+    $("#etapes").hidden = !neuf; $("#etapes").innerHTML =
+      ios ? li("Touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.<small>Sur un iPhone récent, «&nbsp;Partager&nbsp;» est dans le bouton «&nbsp;…&nbsp;», en bas de l’écran.</small>", "Ouvre Taskk depuis ton écran d’accueil et entre ton code.", rappels)
+      : android ? li("Ouvre le menu de Chrome, puis <b>Ajouter à l’écran d’accueil</b>, puis <b>Installer</b>.", "Ouvre Taskk depuis ton écran d’accueil.", rappels)
+      : safari ? li("Dans la barre de menus : <b>Fichier</b>, puis <b>Ajouter au Dock</b>.<small>À partir de macOS Sonoma.</small>", "Ouvre Taskk depuis le Dock et entre ton code.", rappels)
+      : mac ? li("Ouvre cette adresse dans Safari et entre ton code.", "Dans la barre de menus : <b>Fichier</b>, puis <b>Ajouter au Dock</b>.<small>À partir de macOS Sonoma.</small>", rappels)
+      : li("Dans la barre d’adresse de Chrome ou d’Edge, clique sur <b>Installer</b>.", "Ouvre Taskk depuis le menu Démarrer.", rappels);
+    $("#entrer").textContent = neuf && (ios || android) ? "Continuer ici" : "Ouvrir Taskk"; $("#entrer").classList.toggle("contour", neuf && (ios || android)); montrer("pret");
+  }
+
+  $("#voir").addEventListener("click", () => { const c = $("#code"), v = c.type === "password"; c.type = v ? "text" : "password"; $("#voir").textContent = v ? "Cacher" : "Voir"; $("#voir").setAttribute("aria-pressed", String(v)); c.focus(); });
+  const pastilles = [...document.querySelectorAll(".pastille")], choisir = (b, viser) => { couleur = b.dataset.couleur; for (const x of pastilles) { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; } if (viser) b.focus(); };
+  for (const b of pastilles) b.addEventListener("click", () => choisir(b));
+  $(".pastilles").addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = pastilles.findIndex((x) => x.dataset.couleur === couleur); choisir(pastilles[(k + d + pastilles.length) % pastilles.length], true); });
+  // Le fuseau horaire : pris sur l'appareil, sans question ; « Changer » ouvre la recherche d'une ville, comme dans les Réglages.
+  const VILLES = {{villes}}, plat = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(), heure = (z) => { try { return new Intl.DateTimeFormat("fr-FR", { timeZone: z, hour: "2-digit", minute: "2-digit" }).format(new Date()).replace(/^0/, ""); } catch { return ""; } };
+  const ditFuseau = () => { if (fuseau) $("#fuseau span").textContent = "Fuseau : " + [fuseau.nom, heure(fuseau.id)].filter(Boolean).join(", "); };
+  const trouver = () => { const q = plat($("#ville").value), mots = q.split(" ").filter(Boolean), rang = (v) => (plat(v[1]).startsWith(q) ? 0 : 1); return !q ? [] : VILLES.filter((v) => { const c = " " + plat(v[1]) + " " + plat(v[2]); return mots.every((m) => c.includes(" " + m)); }).sort((a, b) => rang(a) - rang(b)).slice(0, 5); };
+  const fermerVilles = (v) => { if (v) fuseau = { id: v[0], nom: v[1] }; ditFuseau(); $("#fuseau-choix").hidden = true; $("#fuseau").hidden = false; $("#changer").focus(); };
+  function montrerVilles() {
+    const l = trouver(), z = $("#villes"); z.replaceChildren(...l.map((v) => { const b = document.createElement("button"), p = document.createElement("small"), t = document.createElement("i"); b.type = "button"; p.textContent = v[2]; t.textContent = heure(v[0]); b.append(v[1], p, t); b.addEventListener("click", () => fermerVilles(v)); return b; }));
+    if (!l.length && plat($("#ville").value)) { const p = document.createElement("p"); p.textContent = "Aucune ville. Essaie le pays, ou une grande ville proche."; z.append(p); }
+  }
+  $("#changer").addEventListener("click", () => { $("#fuseau").hidden = true; $("#fuseau-choix").hidden = false; $("#ville").value = ""; montrerVilles(); $("#ville").focus(); });
+  $("#ville").addEventListener("input", montrerVilles);
+  $("#fuseau-choix").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); return fermerVilles(); } if (e.key !== "Enter" || e.isComposing || e.target.id !== "ville") return; e.preventDefault(); const l = trouver(); if (l.length) fermerVilles(l[0]); else if (!plat($("#ville").value)) fermerVilles(); });
+  setInterval(ditFuseau, 15000);
+  const dire = (texte) => { const m = $("#code-mot"); m.textContent = texte || "8 caractères au moins, de préférence deux mots."; m.classList.toggle("non", !!texte); $("#code").setAttribute("aria-invalid", String(!!texte)); if (texte) $("#code").focus(); };
+  $("#code").addEventListener("input", () => { if ($("#code-mot").classList.contains("non")) dire(""); });
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const code = $("#code").value.trim(), ok = $("#ok"), avis = $("#avis"); avis.hidden = true;
+    if (code.length < 8) return dire("Au moins 8 caractères.");
+    ok.disabled = true; let r;
+    try { r = await poster({ jeton, code, prenom: $("#prenom").value, couleur, fuseau: fuseau?.id, projets: $("#projets").value.split(/[,;\n]/) }); } catch { r = null; }
+    ok.disabled = false;
+    if (!r) { avis.textContent = "Pas de réponse. Vérifie ta connexion et réessaie."; avis.hidden = false; return; }
+    if (r.ok) return pret(); if (r.lien) return mort(true); dire(r.erreur || "Code refusé.");
+  });
+  let ici; try { ici = new Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+  poster({ voir: true, jeton, fuseau: ici }).then((r) => {
+    if (!r.etat) return mort(r.pret); neuf = r.etat === "neuf"; fuseau = r.fuseau || null; $("#ou-tu-es").hidden = !fuseau; ditFuseau();
+    if (!neuf) { $("#titre").textContent = "Nouveau code"; $("#mot").textContent = "Tes tâches et tes idées ne bougent pas. L’ancien code ne marchera plus."; $("#ok").textContent = "Enregistrer"; for (const x of document.querySelectorAll(".neuf")) x.hidden = true; }
+    montrer("choix"); if (matchMedia("(hover:hover) and (pointer:fine)").matches) $("#code").focus();   // un clavier est là : on écrit tout de suite
+  }, () => { $("#mort-mot").textContent = "Pas de réponse. Vérifie ta connexion, puis recharge la page."; $("#mort-entrer").hidden = $("#mort-suite").hidden = true; montrer("mort"); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+/* Un grand écran : ordinateur, ou tablette couchée. Cette feuille n'est lue que là (sa règle est sur son lien, dans index.html) ; un
+   téléphone et une tablette debout ne la voient jamais. Trois colonnes : la barre à gauche, la liste, la fiche à droite quand une tâche
+   ou une idée est choisie. Les mêmes couleurs, les mêmes règles que style.css : à plat, un contour pour ce qui se touche, un plein pour
+   ce qui valide. --lat : la barre ; --vol : le volet ; --r : la hauteur d'une ligne, plus grande au doigt. */
+:root { --lat: 232px; --vol: clamp(340px, 27vw, 420px); --r: 34px; --barre: 0px; --bas: 8px; --colonne: 760px; --survol: color-mix(in oklab, var(--appui) 62%, var(--fond)); --choisi: var(--appui); --ecran: 100vh; }
+:root[data-replie] { --lat: 64px; }
+@media (pointer: coarse) { :root { --r: 44px; } #lateral kbd, #gestes kbd { display: none; } .tache .corps, .tache.fille .corps { padding-top: 12px !important; } .coche { height: 44px !important; } }
+body { font-size: 15px; }
+#barre, .bande, .ouvrir-reglages { display: none !important; }
+
+/* --- La barre de gauche --- */
+#lateral { position: fixed; z-index: 2; inset: 0 auto 0 0; width: var(--lat); display: flex; flex-direction: column; padding: 12px 12px 10px; background: var(--fond); box-shadow: inset -1px 0 0 var(--filet); font-size: 15px; line-height: 20px; }
+#lateral button { -webkit-user-select: none; user-select: none; }
+.lat-tete { display: flex; align-items: center; justify-content: space-between; flex: none; height: 36px; margin-bottom: 8px; padding-left: 10px; }
+.lat-tete b { font-weight: 600; letter-spacing: -.02em; }
+#lateral .rond { width: max(30px, calc(var(--r) - 4px)); height: max(30px, calc(var(--r) - 4px)); border-radius: 8px; font-size: 15px; color: var(--doux); }
+#lateral .rond svg { width: 18px; height: 18px; }
+#lateral .rond:hover { background: var(--survol); color: var(--encre); }
+.lat-haut { display: grid; flex: none; gap: 1px; }
+.lat { display: flex; align-items: center; gap: 10px; flex: none; width: 100%; min-width: 0; height: var(--r); padding: 0 10px; border-radius: 8px; text-align: left; color: color-mix(in oklab, var(--encre) 82%, var(--fond)); }
+.lat svg { width: 19px; height: 19px; }
+.lat svg.la, .lat[aria-current] svg:has(+ .la) { display: none; }
+.lat[aria-current] svg.la { display: block; }
+.lat .nom { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lat .compte { flex: none; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--doux); }
+.lat:hover { background: var(--survol); }
+.lat[aria-current] { background: var(--choisi); color: var(--encre); }
+.lat.retrait { padding-left: 24px; }
+.lat.ajouter { margin-bottom: 8px; background: var(--encre); color: var(--fond); font-weight: 600; }
+.lat.ajouter svg { stroke-width: 2.2; }
+.lat.ajouter kbd { color: inherit; opacity: .62; }
+.lat kbd { border: 0; padding: 0; color: var(--doux); }
+.lat-defile[data-defile] { box-shadow: inset 0 1px 0 var(--filet); } .lat-defile { flex: 1; min-height: 0; margin: 10px -12px 0; padding: 0 12px 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.lat-defile:hover, .lat-defile:focus-within { scrollbar-color: var(--filet) transparent; }
+.lat-titre { display: flex; align-items: center; justify-content: space-between; height: 34px; margin-top: 8px; padding-left: 10px; }
+.lat-titre .lab { flex: 1; height: 100%; text-align: left; font-size: 11px; }
+.lat-titre .lab:hover, .lat-titre .lab[aria-current] { color: var(--encre); }
+.lat-titre .rond svg { width: 16px; height: 16px; }
+.lat-pied { display: flex; align-items: center; gap: 4px; flex: none; margin: 0 -12px; padding: 10px 12px 0; box-shadow: 0 -1px 0 var(--filet); }
+.lat-pied .lat { flex: 1; width: auto; }
+/* Repliée : les icônes seules, leur nom au survol */
+[data-replie] .lat-tete b, [data-replie] .lat .nom, [data-replie] .lat .compte, [data-replie] .lat kbd, [data-replie] .lat-pied .rond { display: none; }
+[data-replie] .lat-tete { justify-content: center; padding: 0; }
+[data-replie] .lat { justify-content: center; width: 40px; min-height: 38px; padding: 0; }
+[data-replie] .lat-pied .lat { flex: none; }
+
+/* Une touche du clavier */
+kbd { font: 500 12px/18px "Geist", -apple-system, sans-serif; letter-spacing: 0; padding: 1px 6px; border: 1px solid var(--bord); border-radius: 5px; color: var(--doux); white-space: nowrap; }
+
+/* --- Le centre : la liste ne bouge pas quand le volet s'ouvre, sa place est déjà comptée --- */
+#app { max-width: none; margin: 0 0 0 var(--lat); --marge: max(36px, calc((100vw - var(--lat) - var(--vol) - var(--colonne)) / 2)); }
+[data-volet] #app { margin-right: var(--vol); }
+.ecran { padding-top: 26px; }
+.entre, #t-liste.entre, .cal.entre { animation: none; }
+#taches > .haut { min-height: 0; margin: 0 -8px 0 0; max-width: calc(var(--colonne) + 8px); align-items: flex-start; }
+.haut .titres { padding: 0; }
+.haut h1, .grands button { font-size: 27px; line-height: 32px; font-weight: 600; letter-spacing: -.03em; }
+.haut .petit { margin-top: 3px; }
+.petit { font-size: 14px; line-height: 19px; }
+.rond { width: var(--r); height: var(--r); border-radius: 8px; font-size: 18px; }
+.rond svg { width: 20px; height: 20px; }
+.rond:hover:not(:disabled) { background: var(--survol); }
+.haut .rond { color: var(--doux); } .haut .rond:hover { color: var(--encre); }
+.haut #t-retour:not([hidden]) { margin: 0 6px 0 -8px; }
+.haut #t-retour:not([hidden]) ~ .titres { order: 0; flex: 1; padding: 0; }
+.lien { min-height: var(--r); font-size: 14px; } .lien:hover { color: var(--encre); }
+.points { height: 30px; margin: 4px 0 0; padding: 8px 24px 8px 0; }
+.defile { scrollbar-width: thin; scrollbar-color: transparent transparent; padding-bottom: 72px; scroll-padding-bottom: 24px; }
+.defile:hover { scrollbar-color: var(--plage) transparent; }
+#t-defile { padding-top: 14px; }
+#t-liste, #t-recherche, #liste, #vocales, #toutes > .recherche { max-width: var(--colonne); }
+#t-liste .vide, #t-liste .vide:has(+ .faites-jour) { min-height: 0; align-items: flex-start; padding: 24px 0; text-align: left; }
+.vide h1 { font-size: 20px; line-height: 26px; } .vide p { font-size: 15px; }
+
+/* Une ligne de tâche : plus serrée, un fond au survol, un fond plus clair quand elle est ouverte à droite */
+.tache, .tache.fille { min-height: 0; margin-left: -10px; margin-right: -10px; grid-template-columns: 40px minmax(0, 1fr); align-items: start; border-radius: 9px; background: none; transition: none; }
+.tache.fille { margin-left: 20px; }
+.tache .corps, .tache.fille .corps { min-height: max(40px, var(--r)); padding: 10px 10px 10px 0; row-gap: 2px; align-content: center; }
+.tache .titre { font-size: 15px; line-height: 20px; }
+.tache .meta { line-height: 17px; }
+.tache .heure { align-self: start; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
+.coche { width: 40px; height: 40px; }   /* 40 et 20 : le centre du rond tombe sur un pixel entier, à la hauteur de la première ligne du titre */
+.coche::before { width: 20px; height: 20px; } .coche svg { width: 12px; height: 12px; stroke-width: 3; }
+.coche:hover::before { background: color-mix(in oklab, var(--rond) 22%, transparent); } .coche[aria-checked="true"]:hover::before { background: var(--rond); }
+.tache:hover { background: var(--survol); }
+[data-choisie] > .tache, [data-choisie] > .tache:hover { background: var(--choisi); }
+.tache .corps:focus-visible { outline: none; }
+html[data-clavier] .tache:has(> .corps:focus-visible) { background: var(--survol); box-shadow: inset 0 0 0 1.5px var(--bord); }
+html[data-clavier] [data-choisie] > .tache:has(> .corps:focus-visible) { background: var(--choisi); }
+.taches > li.porte .tache { border-radius: 9px; background: var(--fond); }
+.fond-glisse { display: none; }
+.entete { min-height: 38px; padding: 12px 0 6px; } .entete:first-child { min-height: 28px; }
+.entete .replier { min-height: 30px; margin: -8px 0 -8px -3px; }
+.section button, .entete > button[data-role="reporter-tout"] { min-height: 30px; margin: -8px 0; font-size: 14px; } .section .rond, .entete .rond { margin: -8px -8px -8px 0; }
+.lab, .section, .entete h2 { font-size: 11px; }
+.faites-jour { min-height: 34px; } .faites-jour:hover { color: var(--encre); }
+
+/* Les autres lignes : idées, recherche, projets, menus */
+.ligne { min-height: var(--r); padding: 6px 0; column-gap: 12px; }
+.ligne .l1, .vocale .l1 { font-size: 15px; line-height: 20px; } .ligne .valeur { font-size: 14px; } .ligne .compte { font-size: 13px; }
+.ligne .l2 { line-height: 17px; }
+.ligne > svg:first-child { width: 18px; height: 18px; } .ligne:has(> svg:first-child) { grid-template-columns: 18px minmax(0, 1fr) auto; }
+:is(#t-liste, #liste, #recents, #choix-liste, #plan-rapides, #rappel-choix, #repete-choix, #reglages, #fuseau-liste) button.ligne { width: calc(100% + 20px); margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 9px; }
+:is(#t-liste, #liste) .ligne { min-height: 44px; }
+#liste .ligne { padding-top: 9px; padding-bottom: 9px; }
+button.ligne:hover:not(:disabled) { background: var(--survol); }
+.ligne[data-choisie], .ligne[data-choisie]:hover { background: var(--choisi) !important; }
+html[data-clavier] .ligne:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--bord); }
+.ligne-projet { grid-template-columns: minmax(0, 1fr) var(--r); } .ligne-projet.fille .ligne { padding-left: 34px; } .ligne-projet .rond { margin-right: -10px; }
+.ligne-projet button.ligne { width: 100%; margin-right: 0; }
+.ligne.retrait { padding-left: 30px !important; }
+
+/* Ce qui se touche, à l'échelle d'une souris */
+.bouton { height: max(36px, var(--r)); padding: 0 16px; border-radius: 18px; font-size: 14px; gap: 8px; } .bouton svg { width: 17px; height: 17px; }
+.petit-bouton { padding: 0 15px; }
+.bouton:hover:not(:disabled):not(.fort) { background: var(--survol); }
+.recherche { height: max(38px, var(--r)); padding: 0 12px; border-radius: 19px; } .recherche svg { width: 17px; height: 17px; } .recherche input { font-size: 15px; }
+.puce { height: 30px; padding: 0 12px; border-radius: 15px; font-size: 14px; } .puce input { height: 30px; font-size: 14px; } .puce svg { width: 14px; height: 14px; }
+.puce:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--survol); }
+.delais button, .delais.larges button { height: max(34px, var(--r)); min-width: 36px; border-radius: 22px; font-size: 14px; } .delais button:hover:not([aria-pressed="true"]) { background: var(--survol); }
+.segments { border-radius: 20px; margin-left: 0; } .segments button, .segments.fins button { min-width: 0; height: max(30px, calc(var(--r) - 4px)); padding: 0 14px; border-radius: 18px; font-size: 14px; }
+.segments button:hover { color: var(--encre); } .segments button:is([aria-selected="true"], [aria-pressed="true"]):hover { color: var(--fond); }
+.ajout input, .champ-simple { height: max(36px, var(--r)); padding: 0 14px; border-radius: 18px; font-size: 15px; } .ajout .petit-bouton { height: max(36px, var(--r)); }
+.priorites { gap: 4px; } .priorites button { width: 36px; height: max(28px, calc(var(--r) - 8px)); font-size: 13px; } .priorites button:hover:not([aria-pressed="true"]) { background: var(--survol); color: var(--encre); }
+
+/* Plusieurs tâches choisies : la même barre d'actions, sous la liste */
+#selection { inset: auto auto 20px var(--marge); height: auto; max-width: calc(100% - 2 * var(--marge)); padding: 5px; grid-auto-columns: auto; border-radius: 24px; box-shadow: inset 0 0 0 1px var(--bord); }
+#selection button { flex-direction: row; gap: 8px; height: 38px; padding: 0 14px; border-radius: 19px; font-size: 14px; } #selection button svg { width: 17px; height: 17px; } #selection button:hover:not(:disabled) { background: var(--survol); }
+#bulle, #app[data-vue="discover"] #bulle { bottom: 24px; min-height: 42px; font-size: 14px; } #app:has(#selection:not([hidden])) #bulle { bottom: 82px; } #app[data-vue="discover"] #bulle { bottom: 78px; }
+#bulle-actions button { min-height: 38px; font-size: 14px; }
+
+/* --- Le volet de droite : la fiche, à côté de la liste --- */
+dialog.feuille[data-volet][open] { inset: 0 0 0 auto; z-index: 3; width: var(--vol); max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 24px; gap: 0; border-radius: 0; box-shadow: inset 1px 0 0 var(--filet); animation: none; scrollbar-width: none; }
+:is(#tache, #fiche)[data-volet] > .tete-feuille { min-height: 0; height: 62px; margin: 0 -10px; padding: 18px 0 8px; border-radius: 0; box-shadow: none; top: 0; flex-direction: row-reverse; touch-action: auto; }
+:is(#tache, #fiche)[data-volet] > .tete-feuille::before { content: none; }
+[data-volet] > .tete-feuille .rond { color: var(--doux); }
+[data-volet] :is(#tache-ok, #fiche-ok) { display: none; }
+[data-volet] #tache-lieu { max-width: none; margin: 0; padding: 0 10px; border-radius: 8px; box-shadow: none; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--doux); } [data-volet] #tache-lieu svg { display: none; } [data-volet] #tache-lieu:hover:not(:disabled) { color: var(--encre); }
+[data-volet] .tache-tete { grid-template-columns: 40px minmax(0, 1fr); margin: 6px 0 0 -10px; }
+[data-volet] .tache-tete .coche { height: 34px; }
+[data-volet] #tache-titre { padding: 3px 0; font-size: 21px; line-height: 28px; font-weight: 600; }
+[data-volet] #tache-note { min-height: 40px; margin: 4px 0 14px; padding: 6px 0 6px 30px; font-size: 15px; line-height: 21px; }
+[data-volet] .reglables > li { box-shadow: inset 0 -1px 0 var(--filet); } [data-volet] .reglables > #tache-propose, [data-volet] .reglables > #tache-heure-zone { box-shadow: none; }
+[data-volet] .reglables .ligne { min-height: 42px; padding: 4px 0; grid-template-columns: auto minmax(0, 1fr); font-size: 14px; }
+[data-volet] .reglables button.ligne { width: calc(100% + 16px); margin: 0 -8px; padding: 4px 8px; border-radius: 8px; }
+[data-volet] .reglables .ligne > svg:first-child { display: none; }
+[data-volet] .reglables .l1 { font-size: 14px; font-weight: 400; color: var(--doux); }
+[data-volet] .reglables .valeur { max-width: none; } [data-volet] .reglables .ligne.longue > .valeur { grid-column: 2; margin: 0; text-align: right; text-wrap: balance; }
+[data-volet] .priorites { justify-self: end; }
+[data-volet] .ligne:has(> .dans-ligne) { grid-template-columns: minmax(0, 1fr); } [data-volet] .puces.dans-ligne { gap: 6px; }
+[data-volet] .reglables .eteints { padding-left: 0; margin-top: -4px; min-height: 34px; font-size: 13px; } [data-volet] .reglables .eteints b { font-size: 13px; }
+[data-volet] .heure-zone { padding-left: 0; } [data-volet] #tache-propose { margin: 0 -8px 6px; }
+[data-volet] #tache-sous-titre { margin: 22px 0 4px; } [data-volet] #tache-sous .tache { margin-left: -10px; }
+[data-volet] #tache-sous-ajout { margin-top: 14px; } [data-volet] #tache-sous-ajout input { padding: 0 2px; border-radius: 0; box-shadow: none; } [data-volet] #tache-sous-ajout input::placeholder { color: var(--doux); }
+[data-volet] #tache-sous-ajout::before { content: "+"; align-self: center; flex: none; width: 20px; text-align: center; font-size: 18px; font-weight: 400; color: var(--doux); } [data-volet] #tache-sous-ajout:has(input:placeholder-shown) .bouton { display: none; }
+[data-volet] .pied-feuille { padding: 24px 0 20px; } .pied-feuille .bouton { height: max(36px, var(--r)); border-radius: 18px; font-size: 14px; }
+[data-volet].haute::after { height: 24px; margin: 0; }
+[data-volet] #fiche-texte { flex: 0 1 auto; field-sizing: content; min-height: 64px; margin: 6px 0 16px; font-size: 21px; line-height: 28px; font-weight: 600; } [data-volet] #fiche-etat { margin: 12px 0 18px; }
+.du-volet button:disabled { opacity: .6; }
+/* Fenêtre étroite : la fiche passe par-dessus la liste */
+@media (max-width: 1099px) { :root { --vol: 380px; } #app { --marge: 32px; } [data-volet] #app { margin-right: 0; } dialog.feuille[data-volet][open] { box-shadow: inset 1px 0 0 var(--bord); } }
+
+/* --- Les petites fenêtres : près de ce qu'on a cliqué (data-pres), ou au centre. ordi.js pose left et top. --- */
+dialog.feuille:not([data-volet]), dialog.feuille.haute:not([data-volet]), dialog.feuille.dessus { inset: 0 auto auto 0; width: 420px; max-width: calc(100vw - 24px); height: auto; max-height: calc(100vh - 24px); margin: 0; padding: 13px 17px 17px; border: 1px solid var(--bord); border-radius: 16px; box-shadow: none; scrollbar-width: thin; scrollbar-color: var(--filet) transparent; }
+dialog.feuille:not([data-volet])[open] { gap: 12px; animation: parait .12s ease-out; } dialog.feuille:not([data-volet]).sort { animation: disparait .12s ease-in forwards; }
+@keyframes parait { from { opacity: 0; } } @keyframes disparait { to { opacity: 0; } }
+dialog.feuille:is(.haute, :where(#reglages)):not([data-volet])::after { content: none; }
+dialog.feuille[data-pres]::backdrop { background: none; }
+dialog.feuille:not([data-volet]) > .tete-feuille, :is(.feuille.haute, #reglages):not([data-volet]) > .tete-feuille { position: sticky; top: -13px; min-height: 0; margin: -13px -17px -4px; padding: 11px 11px 6px 17px; border-radius: 0; touch-action: auto; z-index: 4; background: var(--fond); box-shadow: none; }
+dialog.feuille:not([data-volet]) > .tete-feuille::before { content: none; }
+.tete-feuille h2 { padding: 0; font-size: 17px; line-height: 24px; font-weight: 600; } .tete-feuille .bouton { margin: 0 6px 0 0; height: max(32px, var(--r)); }
+#alerte-fuseau { width: min(var(--colonne), 100% - 2 * var(--marge)); margin: 12px 0 0 var(--marge); }
+#choix { width: 280px; } #rdv { width: 320px; } #agendas { width: 400px; } #ia, #ia-cle, #ia-changes { width: 440px; } #ia .segments button { font-size: 14px; } :is(#ia, #ia-cle) .bouton { height: 38px; font-size: 14px; } .rdvs > button { min-height: 34px; padding: 4px 12px; font-size: 14px; } .rdvs { border-radius: 10px; } .rdvs > button:hover { background: var(--appui); } #fuseau:not([data-volet]) { width: 340px; max-height: min(560px, calc(100vh - 24px)); } #choix, #rappel, #repete, #planifier { padding-bottom: 10px; }
+#choix > .tete-feuille h2 { font-size: 13px; font-weight: 500; color: var(--doux); } #choix .fermer { display: none; } #choix[open] { gap: 2px; } #choix > .tete-feuille { padding-bottom: 4px; }
+#planifier, #rappel, #repete, #perso { width: 340px; }
+#planifier[open] { gap: 8px; } #plan-rapides .ligne, #rappel-choix .ligne { min-height: var(--r); } .reglables .ligne { min-height: max(38px, var(--r)); }
+.mois { min-height: 34px; } .mois h3 { font-size: 15px; } .mois .rond { margin-right: 0; } .mois .rond + .rond { margin-left: 2px; }
+.grille button { min-height: max(36px, calc(var(--r) - 2px)); } .grille button b { width: 28px; height: 28px; font-size: 14px; } .grille button:hover:not(:disabled):not([aria-pressed="true"]) b { background: var(--appui); } .grille button.charge::after { bottom: -2px; } .grille > small { font-size: 11px; height: 20px; }
+.h-puces .puce { height: max(32px, var(--r)); font-size: 14px; } .h-grille button { height: 36px; font-size: 14px; } .heure-zone { padding-left: 30px; gap: 10px; } .reglables .eteints { padding-left: 30px; }
+#ajout { width: 600px; } #ajout[open] { gap: 8px; } #champ { font-size: 20px; line-height: 27px; min-height: 40px; } #champ-note { font-size: 15px; height: 36px; } .rangee .delais { max-width: 232px; } #garder { height: max(36px, var(--r)); min-width: 0; padding: 0 18px; font-size: 14px; }
+#dicter { box-shadow: none; } #compris .puce { height: 28px; } #astuce { font-size: 13px; margin-top: 8px; }
+#nom { width: 420px; } #projet, #filtre { width: 480px; } #reglages { width: 480px; } #tache:not([data-volet]) { width: 480px; }
+#tache:not([data-volet]) .tete-feuille .fermer { order: 3; margin-left: 6px; } #tache:not([data-volet]) #tache-lieu { margin-left: 0; } #tache:not([data-volet]) .du-volet:has(#tache-projet) { display: none; }
+#modes button { padding: 0 8px; } #sortir .bouton, #reglage-rappels .bouton { height: 38px; font-size: 14px; } .pastilles { margin: 4px -8px 0; } .pastille i { width: 24px; height: 24px; }
+#projet-oter { height: 36px; font-size: 14px; } #perso .puce, #filtre .puce { height: 32px; padding: 0 12px; font-size: 14px; } .semaine button { height: 34px; font-size: 14px; } #perso-resume { top: 30px; margin: -12px -17px -4px; padding: 8px 17px; }
+.propositions button { min-height: var(--r); font-size: 15px; border-radius: 9px; } .propositions button:hover { background: var(--survol); }
+dialog.feuille:focus { outline: none; }
+#aide { width: 400px; } #aide dl { display: grid; margin: 0; } #aide dl div { display: flex; align-items: center; justify-content: space-between; min-height: 34px; } #aide dt { font-weight: 400; } #aide dd { display: flex; gap: 5px; margin: 0; } #aide kbd { min-width: 26px; text-align: center; color: var(--encre); }
+
+/* --- À venir : toute la largeur --- */
+#app[data-cal] { max-width: none; --marge: 36px; } @media (max-width: 1099px) { #app[data-cal] { --marge: 32px; } }
+#app[data-cal] #taches > .haut { max-width: none; align-items: center; padding-bottom: 12px; }
+#app[data-cal] .cal { --gout: 64px; }
+#app[data-cal] .cal-j { min-height: 42px; }
+#app[data-cal] #cal-auj { order: 0; margin-right: 12px; }
+.cal { margin-top: 0; } .cal-defile { padding-bottom: 20px; scrollbar-width: thin; scrollbar-color: var(--filet) transparent; } .cal-mois { margin-bottom: 20px; }
+.cal :is(.cal-bloc, .cal-chip):hover { box-shadow: inset 0 0 0 1px var(--bord), 0 0 0 1px var(--fond); } .cal :is(.cal-bloc, .cal-chip).rdv:hover { box-shadow: none; border-color: var(--doux); } .cal :is(.cal-bloc, .cal-chip).p1:hover { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 1px var(--fond); }
+.cal :is(.cal-bloc, .cal-chip)[data-choisie] { box-shadow: inset 0 0 0 1.5px var(--encre), 0 0 0 1px var(--fond); }
+#app[data-cal] .cal-bloc.haut-2 { padding-top: 2px; padding-bottom: 0; } #app[data-cal] .cal-bloc.haut-2 b { line-height: 15px; } #app[data-cal] .cal-bloc.haut-2 span { line-height: 14px; }   /* une heure contient deux lignes de titre et l'heure */
+html[data-clavier] .cal :is(.cal-bloc, .cal-chip):focus-visible { outline: 2px solid var(--encre); outline-offset: 1px; }
+
+/* --- Idées --- */
+.idees-haut { margin-right: -8px; max-width: calc(var(--colonne) + 8px); gap: 0; } .grands button { min-height: 36px; }
+#toutes { padding-top: 14px; } #toutes > .recherche { width: 100%; } #vers-corbeille { margin: 12px 0 0 -12px; }
+/* Discover : centré dans toute la place, ses touches écrites en bas */
+#app[data-vue="discover"] .idees-haut { max-width: none; margin-right: calc(24px - var(--marge)); }
+#discover { --marge: 32px; }
+.idee { left: max(80px, calc(50% - 400px)); right: max(80px, calc(50% - 400px)); text-align: center; } .idee .mots { text-wrap: balance; } .idee .ou { margin-bottom: 12px; }
+#d-points { right: 32px; }
+#gestes { left: 24px; right: 24px; bottom: 22px; display: flex; justify-content: center; gap: 10px; }
+#gestes button, #gestes #g-supprimer { min-height: max(38px, var(--r)); padding: 0 12px; gap: 9px; border-radius: 9px; font-size: 14px; font-weight: 500; color: color-mix(in oklab, var(--encre) 82%, var(--fond)); }
+#gestes button:hover { background: var(--survol); color: var(--encre); } #gestes .pointe, #gestes #g-supprimer svg, #gestes #d-fleches svg { display: none; } #gestes kbd { padding: 2px 7px; }
+#gestes #d-fleches { position: static; display: flex; height: auto; } #gestes #d-fleches[hidden] { display: none; } #gestes #d-fleches .rond { position: static; width: auto; opacity: 1; pointer-events: auto; padding: 0 6px; }
+#idees[data-arme] #gestes kbd { border-color: currentColor; color: inherit; } #idees[data-arme] #gestes button:hover { background: none; color: var(--fond); }
+#idees:is([data-etat="cases"], [data-etat="jours"], [data-etat="tenir"]) #gestes { opacity: 0; }
+/* « La revoir dans » : une fenêtre au centre */
+.d-zones { inset: 50% auto auto 50%; width: 420px; height: min(440px, 80cqh); transform: translate(-50%, -50%) !important; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--bord) !important; overflow: hidden; --marge: 20px; }
+.d-zones .n b { font-size: 40px; letter-spacing: -.04em; } .d-zones > div > * { font-size: 15px; } html[data-clavier] .d-zones button:focus-visible { outline: 2px solid var(--encre); outline-offset: -6px; border-radius: 12px; } .d-zones button:hover { background: var(--survol); }
+#d-cases, #d-cases.doux { opacity: 0; transition: opacity .14s, visibility 0s .14s; } #d-cases.vue, #d-cases.vue.doux { opacity: 1; transition-delay: 0s; } #idees[data-etat="cases"] #rouleau { opacity: .18; }
+#d-tenir { opacity: 0; }
+#d-jours .d-titre { text-align: center; } #d-tambour p { justify-content: center; } .d-valide { left: calc(50% - 160px); right: calc(50% - 160px); bottom: 22px; } .d-valide .bouton { height: 40px; }
+#d-chercher { padding: 26px max(32px, calc(50% - 340px)) 0; } .d-champ { margin-right: 0; gap: 10px; } #d-trouvees .mots { font-size: 16px; line-height: 22px; } #d-trouvees button { padding: 12px 10px; margin: 0 -10px; width: calc(100% + 20px); } #d-trouvees button:hover { background: var(--survol); }
+
+/* --- Au doigt, sur une tablette couchée : tout se touche sans viser, et aucun champ ne fait zoomer la page --- */
+@media (pointer: coarse) {
+  :is(input, textarea):not(#champ, #tache-titre, #fiche-texte) { font-size: 16px !important; }
+  .ligne, .bouton, .cal-j, .replier, .grille button, .h-grille button, .entete button, .section button, .semaine button, #gestes button, .feuille button:not(.puce, .bascule, .segments button), .feuille :is(input:not(.puce input), textarea) { min-height: 44px !important; }
+  .coche, [data-volet] .tache-tete .coche { min-width: 44px; margin: 0 -2px; } #tache-titre { padding: 8px 0 !important; } .priorites button { width: 44px; }
+  .feuille button:not(.puce, .bascule, .segments button, .grille button) { min-width: 44px; } #planifier, #rappel, #repete, #perso { width: 348px; }
+  .segments button, .segments.fins button { height: 44px; } .entete > button[data-role="reporter-tout"], .section button, .entete .replier { margin-top: -15px; margin-bottom: -15px; }
+  #gestes button, #gestes #g-supprimer { min-width: 44px; min-height: 44px !important; } #gestes #d-fleches { display: none; }
+  .puce::after { inset: min(0px, calc(50% - 22px)) 0 !important; }
+  #vues-idees button { min-height: 44px; margin-top: -4px; margin-bottom: -4px; }
+}
+
+/* --- Les images : vignettes plus petites, et l'endroit où l'image qu'on glisse va tomber --- */
+.vignette { width: 64px; height: 64px; border-radius: 10px; } .vignette.petite { width: 32px; height: 32px; border-radius: 7px; }
+.idee .image { margin-left: auto; margin-right: auto; }
+[data-volet].avec-images #fiche-texte { min-height: 34px; margin-bottom: 10px; } [data-volet] #fiche-images { margin: 0 0 18px; } [data-volet] #tache-images { margin: 0 0 16px; padding-left: 30px; }
+[data-volet] > .tete-feuille .cote #fiche-joindre { margin-left: -1px; }
+#voir figure { padding: 64px 72px 40px; } #voir-rang { line-height: var(--r); } #voir > :is(#voir-avant, #voir-apres) { top: calc(50% + 12px); margin-top: calc(var(--r) / -2); }
+[data-depot] { border-radius: 14px; outline: 2px solid var(--encre); outline-offset: -2px; } .idee[data-depot] { outline-offset: 14px; } #idees[data-depot], dialog[data-depot] { border-radius: 0; }
+
+/* --- Importer depuis Todoist : une fenêtre plus large, des lignes plus serrées, et les fichiers se glissent dedans --- */
+#importer { width: 560px !important; } #importer .sur-ordi { display: inline; }
+#importer-fichiers { justify-self: start; width: auto !important; }
+#importer-liste .ligne { min-height: max(38px, var(--r)); } #importer-liste button.ligne { width: calc(100% + 20px); margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 9px; } #importer-liste .ligne.retrait { padding-left: 40px !important; }
+#importer-liste .entete .lien { margin: -8px 0; font-size: 14px; }
+#importer[data-depot] { border-radius: 16px; outline: 2px solid var(--encre); outline-offset: -2px; }
