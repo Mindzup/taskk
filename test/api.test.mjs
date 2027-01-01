@@ -142,10 +142,10 @@ test("le code du téléphone se lit sans erreur de syntaxe (une seule faute et l
     assert.equal(r.status, 0, f + " : " + String(r.stderr).split("\n").slice(0, 5).join(" "));
   }
 });
-test("marque : le nom et les quatre icônes viennent de marque.json, partout ; chaque adresse porte une empreinte", async () => {
+test("marque : le nom et les cinq icônes viennent de marque.json, partout ; chaque adresse porte une empreinte", async () => {
   assert.deepEqual(marqueAJour(), [], "lance `npm run version` : le nom ou une icône a changé");
   const m = marque(), [une] = m.icones, lire = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8"), court = `name="apple-mobile-web-app-title" content="${m.court}"`;
-  assert.deepEqual(m.icones.map((i) => i.id), ["blanc-liste", "blanc-rond", "noir-rond", "noir-liste"], "la liste claire d'office"); assert.equal(new Set(m.icones.flatMap((i) => [i.i180, i.i512, i.manifeste])).size, 12);
+  assert.deepEqual(m.icones.map((i) => i.id), ["rond-coche", "blanc-liste", "blanc-rond", "noir-rond", "noir-liste"], "le rond coché d'office"); assert.equal(new Set(m.icones.flatMap((i) => [i.i180, i.i512, i.manifeste])).size, 15);
   for (const f of ["public/index.html", "src/connexion.html", "src/installer.html"]) { const s = lire(f); assert.ok(s.includes(`<title>${m.nom}</title>`) && s.includes(court), f); assert.doesNotMatch(s, /"\/icone-180|manifest\.webmanifest|status-bar-style/, f + " : ancienne adresse, ou réglage de barre d'état qu'Apple demande de retirer"); }
   const app = lire("public/index.html"); assert.ok(app.includes(`<link rel="apple-touch-icon" href="${une.i180}">`) && app.includes(`<link rel="manifest" href="${une.manifeste}">`));
   const env = monde();
@@ -168,10 +168,10 @@ test("icône et mode choisis : la page du code, la page d'installation et les an
     for (const a of anciennes) assert.deepEqual(await image(a), dessin(i.id), a); assert.deepEqual(await image("/icone-512.png"), dessin(i.id, 512)); assert.deepEqual(JSON.parse(await lire("/manifest.webmanifest")).icons.map((x) => x.src), [i.i180, i.i512]); assert.deepEqual(JSON.parse(await lire("/manifest.webmanifest?v=800c6a79")).icons.map((x) => x.src), [i.i180, i.i512]);
   };
   await voir(m.icones[0], "auto"); assert.doesNotMatch(await lire("/connexion"), /localStorage/, "rien de choisi : rien à retenir");
-  await envoyer(env, c, [{ op: id(), sur: ID_REGLAGES, type: "r.poser", couleur: "violet", t }, { op: id(), sur: ID_REGLAGES, type: "r.poser", icone: "noir-rond", mode: "sombre", t: t + 1 }]); await voir(m.icones[2], "sombre");
+  await envoyer(env, c, [{ op: id(), sur: ID_REGLAGES, type: "r.poser", couleur: "violet", t }, { op: id(), sur: ID_REGLAGES, type: "r.poser", icone: "noir-rond", mode: "sombre", t: t + 1 }]); await voir(m.icones.find((i) => i.id === "noir-rond"), "sombre");
   const s = await lire("/connexion"); assert.ok(s.includes('localStorage.setItem("mode","sombre");localStorage.setItem("icone","noir-rond")')); assert.doesNotMatch(s, /violet|ad74ff/, "la couleur ne sort pas");
-  await envoyer(env, c, [{ op: id(), sur: ID_REGLAGES, type: "r.poser", mode: "clair", t: t + 2 }]); await voir(m.icones[2], "clair");
-  await envoyer(env, c, [{ op: id(), sur: ID_REGLAGES, type: "r.poser", icone: "../secret", mode: "\"><script>", t: t + 3 }]); await voir(m.icones[2], "clair"); assert.deepEqual((await (await appel(worker, env, "/api/etat", { cookie: c })).json()).reglages, [{ id: ID_REGLAGES, couleur: "violet", rappels: null, icone: "noir-rond", mode: "clair", fuseau: null, agenda: null }]);
+  await envoyer(env, c, [{ op: id(), sur: ID_REGLAGES, type: "r.poser", mode: "clair", t: t + 2 }]); await voir(m.icones.find((i) => i.id === "noir-rond"), "clair");
+  await envoyer(env, c, [{ op: id(), sur: ID_REGLAGES, type: "r.poser", icone: "../secret", mode: "\"><script>", t: t + 3 }]); await voir(m.icones.find((i) => i.id === "noir-rond"), "clair"); assert.deepEqual((await (await appel(worker, env, "/api/etat", { cookie: c })).json()).reglages, [{ id: ID_REGLAGES, couleur: "violet", rappels: null, icone: "noir-rond", mode: "clair", fuseau: null, agenda: null }]);
   await envoyer(env, c, [{ op: id(), sur: ID_REGLAGES, type: "r.poser", couleur: "bleu", t: t + 4 }]); assert.deepEqual((await (await appel(worker, env, "/api/etat", { cookie: c })).json()).reglages, [{ id: ID_REGLAGES, couleur: "bleu", rappels: null, icone: "noir-rond", mode: "clair", fuseau: null, agenda: null }], "un téléphone d'avant ne parle que de la couleur : le reste ne bouge pas");
   env.BASE.panne = true; await voir(m.icones[0], "auto"); env.BASE.panne = false;   // base muette : l'icône d'office, et la page du code s'ouvre
 });

@@ -1,0 +1,23 @@
+{
+  "name": "Taskk",
+  "short_name": "Taskk",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icone-rond-coche-180-c6260496.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icone-rond-coche-512-ac11bc3f.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

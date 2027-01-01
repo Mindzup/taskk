@@ -77,7 +77,7 @@ L'heure écrite sur vos tâches ne bouge jamais. Si vous changez de fuseau, corr
 
 ## Changer l'icône
 
-Dans l'app : Réglages, **Icône**. Il y en a quatre. L'appareil garde celle du jour où l'app a été ajoutée. Pour en changer, attendez « À jour » en bas des Réglages, retirez l'app de l'écran d'accueil ou du Dock et ajoutez-la de nouveau. Vos données restent sur votre compte.
+Dans l'app : Réglages, **Icône**. Il y en a cinq. L'appareil garde celle du jour où l'app a été ajoutée. Pour en changer, attendez « À jour » en bas des Réglages, retirez l'app de l'écran d'accueil ou du Dock et ajoutez-la de nouveau. Vos données restent sur votre compte.
 
 ## Un deuxième appareil
 

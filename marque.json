@@ -1,6 +1,6 @@
 {
   "nom": "Taskk",
   "nomCourt": "Taskk",
-  "icone": "blanc-liste",
-  "icones": { "blanc-liste": "Liste, fond clair", "blanc-rond": "Coche, fond clair", "noir-rond": "Coche, fond noir", "noir-liste": "Liste, fond noir" }
+  "icone": "rond-coche",
+  "icones": { "rond-coche": "Rond coché", "blanc-liste": "Liste, fond clair", "blanc-rond": "Coche, fond clair", "noir-rond": "Coche, fond noir", "noir-liste": "Liste, fond noir" }
 }

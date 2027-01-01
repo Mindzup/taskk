@@ -21,7 +21,7 @@ import { arreter, chaqueMinute, cleRappels, essai, ouvert, presenter } from "./r
 
 const SUR = { "X-Robots-Tag": "noindex, nofollow, noarchive", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin", "Strict-Transport-Security": "max-age=31536000", "Permissions-Policy": "camera=(), microphone=(self), geolocation=()" };
 const csp = (source) => `default-src 'none'; script-src ${source}; style-src ${source}; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`;
-// Les quatre icônes et leurs manifestes, sous leurs adresses à empreinte (écrites par `npm run version`) : l'iPhone les lit sans être connecté.
+// Les cinq icônes et leurs manifestes, sous leurs adresses à empreinte (écrites par `npm run version`) : l'iPhone les lit sans être connecté.
 // Une adresse d'une version d'avant (autre empreinte) rend l'image d'aujourd'hui.
 const ICONE = /^\/icone-([a-z-]+)-(180|512)-[0-9a-f]{8}\.png$/, MANIFESTE = /^\/manifeste-([a-z-]+)-[0-9a-f]{8}\.webmanifest$/;
 // Les adresses sans nom d'icône : celles des versions 1 à 5.4, et celles qu'un téléphone essaie de lui-même. Elles rendent l'icône choisie.

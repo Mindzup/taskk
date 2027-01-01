@@ -2,6 +2,10 @@
 
 Pour les avoir, dites à votre IA : « Mets Taskk à jour. » Elle lance une commande, et vos tâches et vos idées ne bougent pas : [mettre à jour](mettre-a-jour.md).
 
+## 6.5.1
+
+- **Une nouvelle icône**, un rond coché sur fond noir. Les quatre autres restent au choix dans les Réglages. Votre iPhone garde l'ancienne tant que l'app n'a pas été retirée de l'écran d'accueil puis remise : [changer l'icône](iphone-et-mac.md#changer-licône).
+
 ## 6.5
 
 - **« À demain. »** Quand tout ce qui était prévu aujourd'hui est fait, le soleil se couche sur l'écran et l'app dit quand vient la prochaine tâche. Vos tâches terminées restent juste au-dessus.

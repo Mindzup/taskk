@@ -10,7 +10,7 @@ const DOSSIER = join(RACINE, ".taskk"), PAGE = join(DOSSIER, "ouvrir.html");
 export const oublierPage = () => rmSync(PAGE, { force: true });
 export function ecrirePage(adresse, { oubli = false, heures = 24 } = {}) {
   mkdirSync(DOSSIER, { recursive: true });
-  const police = readFileSync(join(RACINE, "public", "app", "geist.woff2")).toString("base64"), icone = readFileSync(join(RACINE, "public", "icones", "blanc-liste-180.png")).toString("base64");
+  const police = readFileSync(join(RACINE, "public", "app", "geist.woff2")).toString("base64"), icone = readFileSync(join(RACINE, "public", "icones", "rond-coche-180.png")).toString("base64");
   writeFileSync(PAGE, `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Taskk</title><style>
 @font-face{font-family:Geist;font-weight:100 900;src:url(data:font/woff2;base64,${police}) format("woff2")}
 :root{color-scheme:light dark;--fond:#fafafa;--encre:#0f0f0f;--doux:#525252;--filet:#dedede}@media(prefers-color-scheme:dark){:root{--fond:#000;--encre:#fbfbfb;--doux:#aaa;--filet:#262626}}

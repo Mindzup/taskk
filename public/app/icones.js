@@ -1,6 +1,13 @@
 // Les icônes de l'app, celle d'office d'abord. Fichier écrit par `npm run version` d'après marque.json : ne pas le modifier à la main.
 export const ICONES = [
   {
+    "id": "rond-coche",
+    "nom": "Rond coché",
+    "i180": "/icone-rond-coche-180-c6260496.png",
+    "i512": "/icone-rond-coche-512-ac11bc3f.png",
+    "manifeste": "/manifeste-rond-coche-d19736d9.webmanifest"
+  },
+  {
     "id": "blanc-liste",
     "nom": "Liste, fond clair",
     "i180": "/icone-blanc-liste-180-4bcd61ef.png",
