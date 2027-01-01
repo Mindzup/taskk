@@ -29,10 +29,6 @@ La liste au centre, le détail à droite, et des touches pour aller vite : `N` p
 
 ![Taskk sur ordinateur : la liste du jour et le détail d'une tâche, avec des données d'exemple](docs/images/ordinateur.png)
 
-L'app suit le mode clair ou sombre de l'appareil, ou celui que vous choisissez.
-
-![Une idée et son image, en mode clair, avec des données d'exemple](docs/images/idee-images.png)
-
 ## L'installer
 
 Il vous faut :
