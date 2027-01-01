@@ -2,6 +2,8 @@
 
 Vos tâches et vos idées dans une app rien qu'à vous, sur iPhone et sur ordinateur. Votre IA l'installe sur **votre** compte Cloudflare gratuit, en une commande.
 
+<video src="https://github.com/user-attachments/assets/db59671d-8b06-464b-80e8-855cf7a77ef4" width="300" controls></video>
+
 ![Taskk sur iPhone : Aujourd'hui, À venir, Idées et Parcourir, avec des données d'exemple](docs/images/app.png)
 
 ## Ce que vous obtenez
