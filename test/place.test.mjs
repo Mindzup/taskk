@@ -7,14 +7,14 @@ import { chaqueMinute } from "../src/rappels.js";
 const { default: worker } = await import("../src/worker.js");
 const bloc = (marque, n) => [0xff, marque, 0, n + 2, ...Array(n).fill(3)], jpeg = Buffer.from([0xff, 0xd8, ...bloc(0xdb, 65), 0xff, 0xda, 0, 4, 1, 1, ...Array(300).fill(9), 0xff, 0xd9]).toString("base64");
 
-test("base presque pleine : l'image attend sur l'appareil, le reste s'enregistre ; de la place, et elle passe", async () => {
+for (const [quoi, type, champ] of [["une idée", "creer", "idee"], ["une tâche", "t.creer", "sur"]]) test(`base presque pleine, image sur ${quoi} : elle attend sur l'appareil, le reste s'enregistre ; de la place, et elle passe`, async () => {
   const env = monde(), c = await entrer(worker, env), idee = id(), im = id(); let taille = PLACE + 1;
-  const prepare = env.BASE.prepare.bind(env.BASE); env.BASE.prepare = (sql) => { const r = prepare(sql); if (!/^SELECT poids FROM images/.test(sql)) return r; const lier = r.bind.bind(r); r.bind = (...v) => { const q = lier(...v), tout = q.all.bind(q); q.all = async () => ({ ...(await tout()), meta: { size_after: taille } }); return q; }; return r; };
+  const prepare = env.BASE.prepare.bind(env.BASE); env.BASE.prepare = (sql) => { const r = prepare(sql); if (!/^SELECT poids FROM /.test(sql)) return r; const lier = r.bind.bind(r); r.bind = (...v) => { const q = lier(...v), tout = q.all.bind(q); q.all = async () => ({ ...(await tout()), meta: { size_after: taille } }); return q; }; return r; };
   const gestes = async (...l) => (await (await appel(worker, env, "/api/gestes", { cookie: c, json: { gestes: l.map((g) => ({ op: id(), t: Date.now(), ...g })) } })).json()).refus.length;
   const deposer = async () => { const r = await appel(worker, env, "/api/image/" + im, { cookie: c, method: "POST", octets: `${jpeg}\n${jpeg}`, headers: { "Content-Type": "text/plain" } }); return [r.status, await r.json()]; };
-  assert.equal(await gestes({ idee, type: "creer", texte: "Une idée" }, { sur: im, type: "i.poser", idee, l: 10, h: 10 }), 0);
+  assert.equal(await gestes({ [champ]: idee, type, texte: "Le porteur", titre: "Le porteur" }, { sur: im, type: "i.poser", idee, l: 10, h: 10 }), 0);
   const [statut, r] = await deposer(); assert.equal(statut, 413); assert.equal(r.plein, true); assert.equal(env.BASE.lignes("images_octets").length, 0);
-  assert.equal(await gestes({ sur: id(), type: "t.creer", titre: "Une tâche" }, { idee: id(), type: "creer", texte: "Une autre" }), 0); assert.equal(env.BASE.lignes("taches").length, 1); assert.equal(env.BASE.lignes("idees").length, 2);
+  assert.equal(await gestes({ sur: id(), type: "t.creer", titre: "Une tâche" }, { idee: id(), type: "creer", texte: "Une autre" }), 0); assert.equal(env.BASE.lignes("taches").length + env.BASE.lignes("idees").length, 3);
   taille = PLACE - 1; assert.equal((await deposer())[0], 200); taille = PLACE + 1; assert.equal((await deposer())[0], 200, "déjà là : une deuxième fois ne demande pas de place"); assert.equal(env.BASE.lignes("images_octets").length, 1);
 });
 

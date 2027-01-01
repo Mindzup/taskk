@@ -8,6 +8,7 @@ import { PHOTO_TACHE, appliquerFiltre, appliquerSection, appliquerTache } from "
 import { appliquerReglage } from "../public/app/couleur.js";
 import { listeAgendas } from "./agendas.js";
 import { direIa, resumeIa } from "./ia.js";
+import { TOUTES, jeter } from "./images.js";
 
 const FUTUR = 5 * 60000, PASSE = 90 * 864e5, MAX_GESTES = 100, GARDE = 120 * 864e5;
 const json = (s, d) => { try { return JSON.parse(s) ?? d; } catch { return d; } };
@@ -50,11 +51,11 @@ export const SORTES = {
     ecrire: (env, s, existe, t) => env.BASE.prepare("INSERT INTO sections (id, projet, nom, ordre, replie, maj) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(id) DO UPDATE SET nom = ?3, ordre = ?4, replie = ?5, maj = ?6").bind(s.id, s.projet, s.nom, s.ordre, s.replie ? 1 : 0, t),
   },
   image: {   // l'image elle-même est dans images_octets (src/images.js), jamais lue ici
-    table: "images", colonnes: "id, idee, l, h, ordre, cree, ote, poids", champs: ["ote"], lire: (l) => l,
+    table: TOUTES, colonnes: "id, idee, tache, l, h, ordre, cree, ote, poids", champs: ["ote"], lire: ({ tache, ...l }) => (tache ? { ...l, tache } : l),   // idées et tâches : deux tables, lues comme une seule
     appliquer: (x, op, projets, avant, autour) => appliquerImage(x, op, autour),
     ecrire: (env, s, existe, t) => existe
-      ? env.BASE.prepare("UPDATE images SET ote = ?2, maj = ?3 WHERE id = ?1").bind(s.id, s.ote, t)
-      : env.BASE.prepare("INSERT OR IGNORE INTO images (id, idee, l, h, ordre, cree, maj) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)").bind(s.id, s.idee, s.l, s.h, s.ordre, s.cree, t),
+      ? env.BASE.prepare(`UPDATE ${s.tache ? "images_taches" : "images"} SET ote = ?2, maj = ?3 WHERE id = ?1`).bind(s.id, s.ote, t)
+      : env.BASE.prepare(`INSERT OR IGNORE INTO ${s.tache ? "images_taches (id, tache" : "images (id, idee"}, l, h, ordre, cree, maj) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`).bind(s.id, s.idee, s.l, s.h, s.ordre, s.cree, t),
   },
   reglage: {   // une seule ligne : les réglages du compte, qui suivent d'un appareil à l'autre
     table: "reglages", colonnes: "id, couleur, rappels, icone, mode, fuseau, agenda", champs: ["couleur", "rappels", "icone", "mode", "fuseau", "agenda"], lire: (l) => ({ id: l.id, couleur: l.couleur, rappels: l.rappels ? json(l.rappels, null) : null, icone: l.icone, mode: l.mode, fuseau: l.fuseau, agenda: l.agenda }),
@@ -80,9 +81,9 @@ export async function etat(env, t = Date.now()) {
     env.BASE.prepare(PROJETS), env.BASE.prepare(`SELECT ${SORTES.idee.colonnes} FROM idees ORDER BY cree`),
     env.BASE.prepare(`SELECT ${SORTES.tache.colonnes} FROM taches WHERE etat = 'active' OR parent IS NOT NULL OR maj > ?1 ORDER BY cree`).bind(t - GARDE), env.BASE.prepare(`SELECT ${SORTES.filtre.colonnes} FROM filtres ORDER BY ordre`),
     env.BASE.prepare(`SELECT ${SORTES.section.colonnes} FROM sections ORDER BY ordre`), env.BASE.prepare(`SELECT ${SORTES.reglage.colonnes} FROM reglages`),
-    env.BASE.prepare(`SELECT ${SORTES.image.colonnes} FROM images WHERE ote IS NULL OR ote > ?1`).bind(t - IMAGE_OTEE), env.BASE.prepare(listeAgendas), env.BASE.prepare(resumeIa),
+    env.BASE.prepare(`SELECT ${SORTES.image.colonnes} FROM ${TOUTES} WHERE ote IS NULL OR ote > ?1`).bind(t - IMAGE_OTEE), env.BASE.prepare(listeAgendas), env.BASE.prepare(resumeIa),
   ]);
-  return { t, repere: direRepere(re.results[0]), projets: p.results.map(lireProjet), idees: i.results, taches: ta.results.map(SORTES.tache.lire), filtres: f.results.map(SORTES.filtre.lire), sections: s.results.map(SORTES.section.lire), reglages: r.results.map(SORTES.reglage.lire), images: im.results, agendas: ag.results, ia: await direIa(env, ia.results[0]) };
+  return { t, repere: direRepere(re.results[0]), projets: p.results.map(lireProjet), idees: i.results, taches: ta.results.map(SORTES.tache.lire), filtres: f.results.map(SORTES.filtre.lire), sections: s.results.map(SORTES.section.lire), reglages: r.results.map(SORTES.reglage.lire), images: im.results.map(SORTES.image.lire), agendas: ag.results, ia: await direIa(env, ia.results[0]) };
 }
 
 // Applique une suite de gestes, dans l'ordre. Rend les gestes traités et ce qu'ils ont touché, dans l'état final.
@@ -105,19 +106,19 @@ export async function recevoir(env, gestes, t = Date.now(), ia = null) {
     const x = ligne.results[0] ? S.lire(ligne.results[0]) : null; fait.push(op.op);
     if (deja.results.length) { if (x) touche[quoi].set(id, x); if (op.type === "r.poser" && op.fuseau !== undefined) for (const i of await attentes(env, op.t)) touche.idee.set(i.id, i); continue; }   // déjà reçu, mais la réponse s'est perdue : les idées déplacées avec le fuseau repartent aussi
     const v = cible.results[0], avant = v && !v.annule && v.idee === id && v.avant ? JSON.parse(v.avant) : undefined;
-    let autour; if (op.type === "i.poser" && !x) { const a = await env.BASE.prepare("SELECT (SELECT COUNT(*) FROM idees WHERE id = ?1) AS idee, (SELECT COUNT(*) FROM images WHERE idee = ?1 AND ote IS NULL) AS nombre").bind(op.idee).first(); autour = { idee: !!a.idee, nombre: a.nombre }; }
+    let autour; if (op.type === "i.poser" && !x) { const a = await env.BASE.prepare(`SELECT (SELECT COUNT(*) FROM idees WHERE id = ?1) AS idee, (SELECT COUNT(*) FROM taches WHERE id = ?1) AS tache, (SELECT COUNT(*) FROM ${TOUTES} WHERE ote IS NULL AND idee IN (?1, (SELECT idee FROM taches WHERE id = ?1))) AS nombre`).bind(op.idee).first(); autour = { idee: !!a.idee, tache: !!a.tache, nombre: a.nombre }; }
     const suite = avecFuseau(fuseau, () => S.appliquer(x, op, liste, avant, autour));
     notes++; const noter = env.BASE.prepare("INSERT OR IGNORE INTO journal (op, idee, type, t, avant, recu, acces, lot, demande) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)").bind(op.op, id, op.type, op.t, x && suite !== undefined && suite !== null ? JSON.stringify(quoi === "idee" ? avecFuseau(fuseau, () => avecRepere(photo(x, S.champs))) : photo(x, S.champs)) : null, t, ia?.acces ?? null, ia?.lot ?? null, ia?.demande ?? null);
     if (suite === undefined) { await noter.run(); if (x) touche[quoi].set(id, x); continue; }
     if (suite === null) {   // effacé pour de bon (idée, tâche, filtre ou section) : la ligne part, son texte sort aussi du journal, et elle quitte « Ce que l'IA a changé »
       await env.BASE.batch([env.BASE.prepare(`DELETE FROM ${S.table} WHERE id = ?`).bind(id), env.BASE.prepare("UPDATE journal SET avant = NULL, acces = NULL, lot = NULL, demande = NULL WHERE idee = ?").bind(id), noter,
-        ...(quoi === "idee" ? [env.BASE.prepare("DELETE FROM images_octets WHERE id IN (SELECT id FROM images WHERE idee = ?)").bind(id), env.BASE.prepare("DELETE FROM images WHERE idee = ?").bind(id)] : [])]);   // ses images avec elle
-      if (quoi === "idee") for (const [k, im] of touche.image) if (im.idee === id) touche.image.delete(k);
+        ...(quoi === "idee" || quoi === "tache" ? jeter((col) => `${col} = ?`).map((x) => env.BASE.prepare(x).bind(id)) : [])]);   // ses images avec elle
+      if (quoi === "idee" || quoi === "tache") for (const [k, im] of touche.image) if (im.idee === id) touche.image.delete(k);
       touche[quoi].delete(id); parti[quoi].add(id); continue;
     }
     const ailleurs = quoi === "reglage" && suite.fuseau !== fuseau ? await reporter(env, fuseau, suite.fuseau, op, t, touche) : []; if (quoi === "reglage") fuseau = suite.fuseau;
     await env.BASE.batch([S.ecrire(env, suite, !!x, t, x), noter, ...ailleurs, ...(annule ? [env.BASE.prepare("UPDATE journal SET annule = 1 WHERE op = ?").bind(op.cible)] : []),
-      ...(op.type === "i.oter" ? [env.BASE.prepare("DELETE FROM images_octets WHERE id IN (SELECT id FROM images WHERE ote < ?)").bind(t - IMAGE_OTEE), env.BASE.prepare("DELETE FROM images WHERE ote < ?").bind(t - IMAGE_OTEE)] : [])]);   // le ménage des images retirées depuis longtemps
+      ...(op.type === "i.oter" ? jeter(() => "ote < ?").map((x) => env.BASE.prepare(x).bind(t - IMAGE_OTEE)) : [])]);   // le ménage des images retirées depuis longtemps
     touche[quoi].set(id, suite); parti[quoi].delete(id);
   }
   // Rien d'autre que ces gestes n'a été écrit entre-temps : l'appareil qui avait le repère d'avant est à jour, sans tout relire.

@@ -538,7 +538,7 @@ function reprise(texte, p) {
   const [t0, n0] = titreEtNote(p.texte), tapes = [p.titre?.trim() !== t0 ? p.titre : "", (p.note || "").trim() !== n0 ? p.note : ""].map((x) => (x || "").trim()).filter(Boolean);
   return [titre, [note, ...tapes].filter(Boolean).join("\n\n")];
 }
-liens.ideeDeLaTache = () => { const t = ui.tache && laTache(ui.tache); return t?.idee && monde.idees.has(t.idee) ? t.idee : ""; };   // ses images se voient aussi depuis la tâche
+liens.cleTache = () => (neuve ? neuve.idee : ui.tache) || "";   // à qui va une image ajoutée dans la fiche : la tâche, ou l'idée tant que sa tâche n'est pas créée (elle la montre ensuite)
 export function preparerTache(idee, suite) {
   const i = monde.idees.get(idee); if (!i || i.etat !== "active") return; if (ui.tache) rangerTache();
   const p = preparees()[idee], meme = p?.texte === i.texte && p.titre?.trim(), [titre, note] = meme ? [p.titre, p.note] : reprise(i.texte || "Voir l’image", p);
@@ -547,7 +547,7 @@ export function preparerTache(idee, suite) {
 }
 // La fiche se ferme : « Ajouter » a été touché, la tâche est créée ; sinon ce qui a changé reste prêt, et la bulle propose de reprendre.
 function rangerNeuve() {
-  const n = neuve, titre = $("#tache-titre").value.replace(/\s+/g, " ").trim(), note = $("#tache-note").value.trim(), etat = enPreparation(n); neuve = null; ui.tache = null;
+  const n = neuve, titre = $("#tache-titre").value.replace(/\s+/g, " ").trim(), note = $("#tache-note").value.trim(), etat = enPreparation(n); neuve = null; ui.tache = null; liens.finRetraits?.(n.idee);
   if (n.valide && titre) { poserPreparee(n.idee, null); return n.suite({ ...n.t, titre, note }, () => poserPreparee(n.idee, etat)); }
   if (!n.change) return; poserPreparee(n.idee, etat);
   dire("Pas encore ajoutée.", { temps: 6500, actions: [{ nom: "Reprendre", faire: () => preparerTache(n.idee, n.suite) }] });
@@ -576,7 +576,7 @@ function majTache() {
 function rangerTache() {   // en quittant la fiche : ce qui est encore dans un champ (heure, étiquette, sous-tâche), le titre et la description changés sont gardés ; un titre vidé est ignoré
   if (ui.tache) { panneau?.ranger(); mettreEtiquette(); if (!neuve) ajouterSous(); }
   if (neuve) return rangerNeuve();
-  const id = ui.tache; ui.tache = null; garderTextes(id); liens.dessine?.();
+  const id = ui.tache; ui.tache = null; garderTextes(id); if (id) liens.finRetraits?.(id); liens.dessine?.();
 }
 // Le titre et la description, gardés s'ils ont été changés ici. `montres` : ce que la fiche a montré. Une tâche changée ailleurs pendant ce
 // temps (un autre appareil, « Annuler ») n'est pas écrasée par un texte que personne n'a touché.

@@ -13,14 +13,16 @@ let bd = null, envoi = null, minuterie = 0, echecs = 0, compteur = 0, envois = 0
 const base = { idee: new Map(), tache: new Map(), filtre: new Map(), section: new Map(), reglage: new Map(), image: new Map() };
 const memoire = { gestes: new Map(), audios: new Map(), divers: new Map() }, avants = new Map(), ecouteurs = new Set(), dictees = new Set(), ecritures = new WeakMap();
 
-// Les images elles-mêmes (images.js) se gardent et s'envoient à part ; elles se branchent ici. `attente` : les idées dont une image n'est pas partie.
+// Les images elles-mêmes (images.js) se gardent et s'envoient à part ; elles se branchent ici. `attente` : les idées et les tâches dont une image n'est pas partie.
 export const prise = { envoyer: async () => {}, attente: () => [], restent: async () => 0, oublier: async () => {} };
 const oublis = new Set(); export const surOubli = (f) => oublis.add(f);   // à la déconnexion, chacun efface d'ici ce qu'il avait gardé
 export const surChangement = (f) => ecouteurs.add(f);
 export const surDictee = (f) => dictees.add(f);   // une tâche dictée vient d'être créée : (tache, lecture)
 const prevenir = () => { for (const f of ecouteurs) f(); };
-// Les images d'une idée, dans l'ordre.
+// Les images d'une idée, dans l'ordre. Une tâche montre celles de l'idée d'où elle vient, puis les siennes.
 export const imagesIdee = (id) => imagesDe(monde.images.values(), id);
+export const porteurs = (id, m = monde) => { const de = m.taches.get(id)?.idee; return de && m.idees.has(de) ? [de, id] : [id]; };
+export const imagesSur = (id, m = monde) => porteurs(id, m).flatMap((p) => imagesDe(m.images.values(), p));
 export const numero = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16)));
 
 // --- Stockage : IndexedDB, ou la mémoire si le téléphone la refuse (navigation privée) ---
@@ -50,7 +52,7 @@ const SORTES = {
   filtre: { photo: [], appliquer: (x, g) => appliquerFiltre(x, g) },
   section: { photo: [], appliquer: (x, g) => appliquerSection(x, g, monde.projets) },
   reglage: { photo: [], appliquer: (x, g) => appliquerReglage(x, g) },
-  image: { photo: [], appliquer: (x, g, avant, m) => appliquerImage(x, g, { idee: m.idees.has(g.idee), nombre: imagesDe(m.images.values(), g.idee).length }) },
+  image: { photo: [], appliquer: (x, g, avant, m) => appliquerImage(x, g, { idee: m.idees.has(g.idee), tache: m.taches.has(g.idee), nombre: imagesSur(g.idee, m).length }) },
 };
 const cartes = (m) => ({ idee: m.idees, tache: m.taches, filtre: m.filtres, section: m.sections, reglage: m.reglages, image: m.images });
 function jouer(m, g) {
@@ -69,7 +71,7 @@ function rejouer() {
 }
 const garderBase = () => (!monde.session ? Promise.resolve() : mettre("divers", { idees: [...base.idee.values()], taches: [...base.tache.values()], filtres: [...base.filtre.values()], sections: [...base.section.values()], reglages: [...base.reglage.values()], images: [...base.image.values()], projets: monde.projets, agendas: monde.agendas, synchro: monde.synchro }, "base").catch(() => {}));   // déconnecté entre-temps : plus rien ne s'écrit
 const remplir = (carte, liste) => { carte.clear(); for (const x of liste || []) carte.set(x.id, x); };
-const pourQui = (g) => (sorte(g) === "image" ? g.idee : visee(g));   // une image en attente compte pour son idée
+const pourQui = (g) => (sorte(g) === "image" ? g.idee : visee(g));   // une image en attente compte pour son idée ou sa tâche
 export const enAttente = (id) => monde.gestes.some((g) => pourQui(g) === id) || prise.attente().includes(id);
 export const nombreEnAttente = () => new Set([...monde.gestes.map(pourQui), ...prise.attente()]).size + monde.audios.filter((a) => a.etat === "attente" || a.etat === "cours").length;
 
@@ -118,7 +120,7 @@ export function reseau(coupe) { if (coupe) echecs++; else echecs = 0; if (monde.
 // Ce qu'une réponse du serveur a touché : des gestes envoyés d'ici, ou un changement d'une IA annulé (ia.js).
 function poserRecu(d) {
   for (const i of d.idees || []) base.idee.set(i.id, i); for (const id of d.effacees || []) { base.idee.delete(id); for (const x of base.image.values()) if (x.idee === id) base.image.delete(x.id); }
-  for (const x of d.taches || []) base.tache.set(x.id, x); for (const id of d.tachesEffacees || []) base.tache.delete(id);
+  for (const x of d.taches || []) base.tache.set(x.id, x); for (const id of d.tachesEffacees || []) { base.tache.delete(id); for (const x of base.image.values()) if (x.idee === id) base.image.delete(x.id); }
   for (const f of d.filtres || []) base.filtre.set(f.id, f); for (const id of d.filtresOtes || []) base.filtre.delete(id);
   for (const x of d.sections || []) base.section.set(x.id, x); for (const id of d.sectionsOtees || []) base.section.delete(id);
   for (const x of d.reglages || []) base.reglage.set(x.id, x); for (const x of d.images || []) base.image.set(x.id, x);
@@ -183,15 +185,15 @@ export async function reglerProjet(corps) {
 
 // --- Voix : l'enregistrement reste ici jusqu'à ce que son texte soit arrivé et rangé comme une idée ou une tâche ---
 // etat : attente (à transcrire, relancé tout seul) | cours | vide (rien entendu) | panne (service muet) | refus (trop long)
-// `images` : celles choisies avant de parler ; elles vont à l'idée une fois son texte arrivé.
+// `images` : celles choisies avant de parler ; elles vont à l'idée ou à la tâche une fois son texte arrivé.
 export async function garderAudio({ octets, type, duree, delai, pour, contexte, images = [] }) {
   const a = { id: numero(), images, octets, type, duree, delai: delai || 0, pour: pour === "tache" ? "tache" : "idee", contexte: contexte || null, cree: Date.now(), etat: "attente" };
   try { await mettre("audios", a); } catch { monde.stockage = false; }
   monde.audios.unshift(a); prevenir(); transcrire(a);
   return a;
 }
-// Une image encore en préparation quand on a fini de parler rejoint son enregistrement. Rend faux s'il est déjà devenu une idée.
-export function joindreAudio(id, x) { const a = monde.audios.find((y) => y.id === id); if (!a || monde.idees.has(id)) return false; (a.images ||= []).push(x); mettre("audios", a).catch(() => {}); return true; }
+// Une image encore en préparation quand on a fini de parler rejoint son enregistrement. Rend faux s'il est déjà devenu une idée ou une tâche.
+export function joindreAudio(id, x) { const a = monde.audios.find((y) => y.id === id); if (!a || monde.idees.has(id) || monde.taches.has(id)) return false; (a.images ||= []).push(x); mettre("audios", a).catch(() => {}); return true; }
 export async function transcrire(a) {
   if (a.etat === "cours" || !monde.session) return;
   a.etat = "cours"; prevenir(); let r;
@@ -203,11 +205,12 @@ export async function transcrire(a) {
   if (!d) { a.essais = (a.essais || 0) + 1; a.etat = a.essais >= 4 ? "panne" : "attente"; echecs++; prevenir(); planifier(); return; }   // le service ne répond pas : 4 essais, puis à la main
   if (!d.texte) { a.etat = "vide"; await mettre("audios", a).catch(() => {}); prevenir(); return; }
   // Même numéro que l'audio : jamais deux idées ni deux tâches pour un enregistrement.
+  const joindre = () => Promise.all((a.images || []).map((x, k) => ecrit(agir("i.poser", x.id, { idee: a.id, l: x.l, h: x.h, ordre: k }))));
   if (a.pour === "tache") {
     const dit = d.texte.replace(/[\s.…]+$/, ""), l = lireTache(dit, { projets: monde.projets, sections: monde.sections, projet: a.contexte?.projet || null, t: a.cree, ecran: { jour: a.contexte?.jour || null } });   // « demain » se compte depuis le jour de l'enregistrement
-    await ecrit(agir("t.creer", a.id, { titre: l.titre || dit, jour: l.jour || a.contexte?.jour || null, heure: l.heure, duree: l.duree, rappels: l.rappels, repete: l.repete, priorite: l.priorite, projet: l.projet || a.contexte?.projet || null, section: l.section, etiquettes: [...new Set([...l.etiquettes.map((e) => etiquetteConnue(monde.taches, e)), ...(a.contexte?.etiquettes || [])])], t: a.cree }));
+    await ecrit(agir("t.creer", a.id, { titre: l.titre || dit, jour: l.jour || a.contexte?.jour || null, heure: l.heure, duree: l.duree, rappels: l.rappels, repete: l.repete, priorite: l.priorite, projet: l.projet || a.contexte?.projet || null, section: l.section, etiquettes: [...new Set([...l.etiquettes.map((e) => etiquetteConnue(monde.taches, e)), ...(a.contexte?.etiquettes || [])])], t: a.cree })); await joindre();
     const tache = monde.taches.get(a.id); if (tache) for (const f of dictees) f(tache, l);
-  } else await ecrit(agir("creer", a.id, { texte: d.texte, source: "voix", t: a.cree, ...(a.delai ? { delai: a.delai } : {}) })).then(() => Promise.all((a.images || []).map((x, k) => ecrit(agir("i.poser", x.id, { idee: a.id, l: x.l, h: x.h, ordre: k })))));
+  } else await ecrit(agir("creer", a.id, { texte: d.texte, source: "voix", t: a.cree, ...(a.delai ? { delai: a.delai } : {}) })).then(joindre);
   await oterAudio(a.id);
 }
 export async function oterAudio(id) { monde.audios = monde.audios.filter((a) => a.id !== id); await oter("audios", id).catch(() => {}); prevenir(); }

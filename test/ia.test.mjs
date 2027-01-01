@@ -210,6 +210,7 @@ test("annuler un ajout repris à la main : il reste, avec ses sous-tâches", asy
   const { env, c, ok } = await depart(); await ok("ajouter_tache", { titre: "Courses", sous_taches: ["lait"] }); const t = (await etat(env, c)).taches.find((x) => !x.parent); await gestes(env, c, [{ type: "t.creer", sur: id(), titre: "à la main", parent: t.id }]);
   const r = await annulerDernier(env, c); assert.deepEqual([r.rien, r.reste], [true, true]); assert.ok((await etat(env, c)).taches.every((x) => x.etat === "active"));
   const T = id(); await gestes(env, c, [{ type: "t.creer", sur: T, titre: "T" }]); await ok("supprimer", { numero: "t-" + T }); await gestes(env, c, [{ type: "t.remettre", sur: T }, { type: "t.supprimer", sur: T }]); assert.equal((await annulerDernier(env, c)).rien, true); assert.equal((await etat(env, c)).taches.find((x) => x.id === T).etat, "supprimee", "jetée à la main : elle y reste");
+  await ok("ajouter_tache", { titre: "Avec une image" }); const im = (await etat(env, c)).taches.find((x) => x.titre === "Avec une image").id; await gestes(env, c, [{ type: "i.poser", sur: id(), idee: im, l: 9, h: 9 }]); assert.equal((await annulerDernier(env, c)).rien, true); assert.equal((await etat(env, c)).taches.find((x) => x.id === im).etat, "active", "une image y a été mise à la main : la tâche reste"); await ok("lire", { numero: "t-" + im });
   await ok("ajouter_tache", { titre: "Intacte" }); assert.equal((await annulerDernier(env, c)).reste, false);
 });
 

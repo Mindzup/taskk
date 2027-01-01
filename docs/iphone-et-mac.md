@@ -53,16 +53,16 @@ Une barre à gauche remplace celle du bas. La liste est au centre, et la tâche 
 
 L'app s'ouvre dans Chrome ou Edge, qui proposent de l'installer. Sous Windows, elle a le même affichage que sur Mac. Elle est pensée et vérifiée pour l'iPhone et le Mac ; ailleurs, elle devrait marcher sans que nous l'ayons essayée.
 
-## Des images dans les idées
+## Des images dans les idées et les tâches
 
-Jusqu'à 4 par idée, dès l'ajout ou plus tard.
+Jusqu'à 4 par idée ou par tâche, dès l'ajout ou plus tard. Dans une tâche, le bouton est sous la description.
 
 - **Sur iPhone** : le bouton image ouvre vos photos ou l'appareil photo. Pour une image copiée, maintenez le doigt dans le texte, puis **Coller**.
-- **Sur ordinateur** : le bouton image, `⌘V` ou `Ctrl V`, ou glissez le fichier sur l'idée.
+- **Sur ordinateur** : le bouton image, `⌘V` ou `Ctrl V`, ou glissez le fichier sur l'idée ou la tâche.
 
-L'image est réduite sur votre appareil avant de partir, et le lieu, la date et le modèle de l'appareil photo n'y sont plus. Sans réseau, elle attend et part plus tard. Retirée par erreur ? **Annuler** la remet. Une tâche faite à partir d'une idée montre ses images.
+L'image est réduite sur votre appareil avant de partir, et le lieu, la date et le modèle de l'appareil photo n'y sont plus. Sans réseau, elle attend et part plus tard. Retirée par erreur ? **Annuler** la remet. Une tâche faite à partir d'une idée montre ses images, et vous pouvez en ajouter : 4 en tout.
 
-Il y a de la place pour environ 1 000 images avec l'offre gratuite de Cloudflare. Ensuite, l'app le dit et n'en envoie plus ; vos tâches et vos idées continuent normalement. Pour refaire de la place, effacez pour de bon des idées de la corbeille : leurs images partent avec elles. Une image seulement retirée d'une idée est encore gardée 30 jours.
+Il y a de la place pour environ 1 000 images avec l'offre gratuite de Cloudflare. Ensuite, l'app le dit et n'en envoie plus ; vos tâches et vos idées continuent normalement. Pour refaire de la place, effacez pour de bon des idées de la corbeille : leurs images partent avec elles. Vous pouvez aussi retirer des images une à une, d'une idée ou d'une tâche : leur place se libère au bout de 30 jours. Supprimer une tâche ne libère pas la place de ses images.
 
 ## Le fuseau horaire
 

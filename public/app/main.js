@@ -75,7 +75,6 @@ const suiteDuBrouillon = () => { try { return JSON.parse(localStorage.getItem("b
 function ouvrirAjout(mode = "tache", contexte = {}) {
   const b = commence() ? suiteDuBrouillon() : {};
   try { if (commence() && localStorage.getItem("brouillon-mode")) mode = localStorage.getItem("brouillon-mode") === "idee" ? "idee" : "tache"; } catch {}
-  if (imagesAjout().length && !(mode === "tache" && ecritDeja())) mode = "idee";   // des images choisies attendent leur idée
   const vieux = b.contexte?.jour && b.contexte.jour < jourLocal();   // commencé un autre jour : le jour de l'écran, pas celui d'hier ; la date choisie à la main, elle, ne bouge pas
   ui.contexte = mode !== "tache" ? {} : vieux ? { ...contexte, jour: contexte.jour || jourLocal() } : b.contexte || contexte; ui.force = b.force || {}; ui.sauf = new Set(b.sauf || []); ui.avis = ""; ui.recents = ui.recents.filter((id) => monde.audios.some((a) => a.id === id));
   choisirMode(mode); ouvrirFeuille(ajout()); champ().focus(); dessinerAjout();
@@ -124,12 +123,14 @@ function majSaisie() { montrerSaisie(); garderBrouillon(); }
 function choisirDelai(n) { ui.delai = ui.delai === n ? 0 : n; for (const b of $$("#delais-noter button")) b.setAttribute("aria-pressed", String(Number(b.dataset.n) === ui.delai)); }
 const sansDelai = () => { if (ui.delai) choisirDelai(ui.delai); };
 function garder() {
-  const note = $("#champ-note").value.trim(), idee = ui.mode === "idee", texte = [champ().value.trim(), idee ? note : ""].filter(Boolean).join("\n"), images = idee ? imagesAjout() : [];   // la description d'une tâche devenue idée en cours de route suit if (!texte && !images.length) return;
+  const note = $("#champ-note").value.trim(), idee = ui.mode === "idee", texte = [champ().value.trim(), idee ? note : ""].filter(Boolean).join("\n"), images = imagesAjout();   // la description d'une tâche devenue idée en cours de route suit
+  if (!texte && !(idee && images.length)) return;   // une idée peut n'avoir qu'une image, une tâche a un titre
   const id = numero(); let g;
   if (ui.mode === "tache") {
     const l = lecture();
     g = agir("t.creer", id, { titre: l.titre || texte, note: $("#champ-note").value, jour: l.jour, heure: l.heure, duree: l.duree, rappels: l.rappels, repete: l.repete, priorite: l.priorite, projet: l.projet, section: l.section, etiquettes: l.etiquettes }); retenir(g);
-  } else { g = agir("creer", id, { texte, source: "clavier", ...(ui.delai ? { delai: ui.delai } : {}), ...(images.length ? { images: images.length } : {}) }); images.forEach((x, k) => poser(x, id, k)); suivre(id); finRetraits("ajout"); }
+  } else g = agir("creer", id, { texte, source: "clavier", ...(ui.delai ? { delai: ui.delai } : {}), ...(images.length ? { images: images.length } : {}) });
+  images.forEach((x, k) => poser(x, id, k)); suivre(id); finRetraits("ajout");
   const gardee = monde.idees.get(id);
   champ().value = ""; $("#champ-note").value = ""; proposees.fermer(); ui.sauf = new Set(); ui.force = {}; ui.avis = gardee && gardee.attend > Date.now() ? `Gardée. Elle revient ${quand(gardee.attend)}` : ""; sansDelai(); montrerSaisie(); ui.recents.unshift(id); dessinerAjout(); champ().focus();
   ecrit(g).then(majSaisie);   // le brouillon n'est oublié qu'une fois la note écrite dans le téléphone
@@ -203,8 +204,8 @@ function finEcoute() {
 async function surFin({ octets, type, duree: d }) {
   finEcoute();
   if (d < 0.7 || !octets.byteLength) return prevenir("Trop court, rien n’est gardé.");
-  const tache = ui.mode === "tache", images = tache ? [] : imagesAjout(), a = await garderAudio({ octets, type, duree: d, delai: tache ? 0 : ui.delai, pour: ui.mode, contexte: tache ? ui.contexte : null, images: images.map(({ id, l, h }) => ({ id, l, h })) });
-  for (const x of images) reserver(x, a.id); if (!tache) suivre(a.id); montrerSaisie();
+  const tache = ui.mode === "tache", images = imagesAjout(), a = await garderAudio({ octets, type, duree: d, delai: tache ? 0 : ui.delai, pour: ui.mode, contexte: tache ? ui.contexte : null, images: images.map(({ id, l, h }) => ({ id, l, h })) });
+  for (const x of images) reserver(x, a.id); suivre(a.id); montrerSaisie();
   ui.recents.unshift(a.id); sansDelai(); ui.avis = "";
   if (ajout().open) dessinerAjout(); else dire("Enregistrement gardé.");
 }
@@ -534,7 +535,7 @@ function versions() {
   }).catch(() => {});
 }
 
-Object.assign(liens, { ouvrirFiche, garderTexte, images: dessinerImages, hauteurTexte, majSaisie, tacheCommencee: () => ui.mode === "tache" && (ecritDeja() || Object.keys(ui.force).length > 0), enIdee: () => { ui.contexte = {}; ui.force = {}; choisirMode("idee"); }, jeterIdee: (id) => { retenir(agir("corbeille", id)); dire("Dans la corbeille", { actions: [ANNULER] }); }, ouvrirAjout, ouvrirReglages, ouvrirProjet, aller, dessiner, surVocale, vocales: () => monde.audios.map(ligneVocale).join("") });
+Object.assign(liens, { ouvrirFiche, garderTexte, images: dessinerImages, hauteurTexte, majSaisie, finRetraits, jeterIdee: (id) => { retenir(agir("corbeille", id)); dire("Dans la corbeille", { actions: [ANNULER] }); }, ouvrirAjout, ouvrirReglages, ouvrirProjet, aller, dessiner, surVocale, vocales: () => monde.audios.map(ligneVocale).join("") });
 brancher(); brancherOrdi();
 try { champ().value = localStorage.getItem("brouillon") || ""; $("#champ-note").value = suiteDuBrouillon().note || ""; } catch {}
 voir("discover"); aller("auj");

@@ -19,7 +19,7 @@ Taskk tourne sur votre compte Cloudflare. Il n'y a pas de serveur entre vous et 
 
 **Le code d'accès.** Vous le choisissez dans l'app. La base n'en garde qu'une empreinte, mêlée à une clé secrète. Après 8 essais ratés, l'app refuse les suivants pendant un quart d'heure.
 
-**Les images.** Elles sont rangées dans votre base, avec vos idées, et rien ne les montre sans votre code. L'app les réduit sur votre appareil avant l'envoi et en retire ce que l'appareil photo y écrit : lieu, date, modèle.
+**Les images.** Elles sont rangées dans votre base, avec vos idées et vos tâches, et rien ne les montre sans votre code. L'app les réduit sur votre appareil avant l'envoi et en retire ce que l'appareil photo y écrit : lieu, date, modèle.
 
 **Google Agenda.** L'adresse secrète de votre agenda est rangée dans votre base. L'app ne la remontre jamais, même à vous, et elle n'est ni dans les exports, ni dans les sauvegardes. Le contenu de l'agenda ne fait que passer par Cloudflare : ce sont vos appareils qui le lisent et en gardent une copie. Retirer l'agenda efface l'adresse, et la copie de chaque appareil à sa prochaine ouverture.
 
@@ -31,7 +31,7 @@ Taskk tourne sur votre compte Cloudflare. Il n'y a pas de serveur entre vous et 
 
 **Votre appareil.** Une copie des tâches, des idées, des rendez-vous et des dernières images vues y reste pour marcher sans réseau. « Se déconnecter », en bas des Réglages, l'efface, brouillons compris. Il faut du réseau : sinon l'app le dit et reste ouverte. Si quelque chose n'a pas pu partir, l'app dit quoi et vous demande avant de sortir : ce reste est gardé sur l'appareil jusqu'à votre prochaine connexion. Sur un ordinateur partagé, attendez plutôt « À jour ».
 
-**L'historique.** L'app note chaque geste pour pouvoir annuler et pour mettre vos appareils d'accord. Une idée effacée de la corbeille quitte aussi cet historique, avec ses images. Une image seulement retirée d'une idée est effacée au bout de 30 jours. Cloudflare, lui, garde l'histoire de votre base pendant 7 jours, pour pouvoir [la remettre comme avant](mettre-a-jour.md#remettre-la-base-comme-avant).
+**L'historique.** L'app note chaque geste pour pouvoir annuler et pour mettre vos appareils d'accord. Une idée effacée de la corbeille quitte aussi cet historique, avec ses images. Une image retirée d'une idée ou d'une tâche est effacée au bout de 30 jours. Une tâche supprimée reste dans votre base, avec ses images. Cloudflare, lui, garde l'histoire de votre base pendant 7 jours, pour pouvoir [la remettre comme avant](mettre-a-jour.md#remettre-la-base-comme-avant).
 
 **Les sauvegardes.** Le dossier `sauvegardes/`, sur votre ordinateur, contient vos tâches, vos idées et vos images, sans protection. L'adresse secrète de vos agendas Google en est retirée.
 

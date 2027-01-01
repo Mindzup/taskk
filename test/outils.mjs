@@ -28,7 +28,7 @@ export class FausseD1 {
   prepare(sql) { return new Requete(this, sql); }
   async batch(l) { return l.map((r) => r.executer()); }
   lignes(table) { return this.db.prepare(`SELECT * FROM ${table}`).all().map((l) => ({ ...l })); }
-  photo() { return JSON.stringify(["idees", "projets", "journal", "essais", "taches", "filtres", "sections", "reglages", "abonnements", "envois", "reperes", "images", "images_octets", "agendas", "acces_ia", "acces", "liens"].map((t) => [t, this.lignes(t)])); }
+  photo() { return JSON.stringify(["idees", "projets", "journal", "essais", "taches", "filtres", "sections", "reglages", "abonnements", "envois", "reperes", "images", "images_taches", "images_octets", "agendas", "acces_ia", "acces", "liens"].map((t) => [t, this.lignes(t)])); }
 }
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", png: "image/png", woff2: "font/woff2", webmanifest: "application/manifest+json" };
 export const fichiers = { vus: [], async fetch(req) {   // comme le dossier public/ chez Cloudflare : « / » rend index.html

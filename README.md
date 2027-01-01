@@ -16,7 +16,7 @@ Vos tâches et vos idées dans une app rien qu'à vous, sur iPhone et sur ordina
 | **Répéter** | « chaque lundi », « le dernier vendredi du mois », « 3 jours après l'avoir faite » |
 | **Être prévenu** | une notification à l'heure de la tâche, même app fermée |
 | **Trier ses idées** | une par une, d'un geste : plus tard, en tâche, ou à la corbeille |
-| **Illustrer une idée** | jusqu'à 4 images par idée, prises en photo, collées ou glissées |
+| **Illustrer une idée ou une tâche** | jusqu'à 4 images chacune, prises en photo, collées ou glissées |
 | **Voir ses rendez-vous** | votre [agenda Google](docs/google-agenda.md) à côté de vos tâches, en lecture seule |
 | **Connecter votre IA** | [si vous le voulez](docs/connecter-son-ia.md), elle voit, ajoute, modifie et met à la corbeille vos tâches et vos idées |
 | **Sans réseau** | tout marche hors connexion et part au retour du réseau |

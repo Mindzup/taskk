@@ -1,5 +1,5 @@
-// Les images des idées, côté appareil : les réduire, les garder, les envoyer, les relire. Les règles (combien, quel poids) sont dans regles.js,
-// les écrans dans voir.js. Une image change de mains ainsi : choisie (« brouillon »), rattachée à une idée par un geste i.poser (« attente »),
+// Les images des idées et des tâches, côté appareil : les réduire, les garder, les envoyer, les relire. Les règles (combien, quel poids) sont dans regles.js,
+// les écrans dans voir.js. Une image change de mains ainsi : choisie (« brouillon »), rattachée à une idée ou à une tâche par un geste i.poser (« attente »),
 // envoyée une fois ce geste reçu par le serveur, puis simple copie (« »), relue sans réseau. Elles ont leur propre base sur l'appareil :
 // celle des idées garde la forme de la première version.
 import { POIDS_IMAGE, POIDS_PETITE, nettoyer } from "./regles.js";
@@ -80,7 +80,7 @@ export async function garderImage(fichier) {
   return x;
 }
 export const brouillons = () => [...suivi.values()].filter((x) => x.etat === "brouillon").sort((a, b) => a.vu - b.vu);
-// Rattacher à une idée : le geste part comme les autres, l'image suit. `reserver` : elle attend une idée encore dictée.
+// Rattacher à une idée ou à une tâche (`idee` : son numéro) : le geste part comme les autres, l'image suit. `reserver` : elle en attend une encore dictée.
 export function poser(x, idee, ordre) { const g = agir("i.poser", x.id, { idee, l: x.l, h: x.h, ordre: ordre ?? Date.now() }), y = { ...x, idee, etat: "attente" }; suivi.set(x.id, y);
   ecrit(g).then(() => { if (!(g.rang >= 1e9) && suivi.get(x.id) === y) ecrireSuivi(y); else if (suivi.get(x.id) === y) canal?.postMessage({ id: x.id, x: y }); }); return g;   // le geste d'abord : sans lui, l'image resterait seule. Pas écrit (téléphone plein) : elle reste un brouillon sur le disque
 }
@@ -102,7 +102,7 @@ function envoyer() {
       let r; try { r = await fetch("/api/image/" + x.id, { method: "POST", headers: { "Content-Type": "text/plain" }, body: (await enB64(petite)) + "\n" + (await enB64(grande)) }); } catch { reseau(true); break; }
       if (r.status === 401) { monde.session = false; break; }
       if (r.ok || r.status === 413 || r.status === 415) { reseau(false); await noter({ ...x, etat: r.ok ? "" : "refus" }); const im = monde.images.get(x.id); if (r.ok && im) im.poids ??= 1; if (!r.ok) { const { plein } = await r.json().catch(() => ({})); for (const f of surRefusee) f(plein); } continue; }
-      if (r.status === 404 && (await r.json().catch(() => ({}))).inconnue) { await oublierImages([x.id]); continue; }   // son idée a été effacée pour de bon entre-temps
+      if (r.status === 404 && (await r.json().catch(() => ({}))).inconnue) { await oublierImages([x.id]); continue; }   // son idée ou sa tâche a été effacée pour de bon entre-temps
       rates.add(x.id);
     }
     if (rates.size) reseau(true); if (bouge) for (const f of surArrivee) f();

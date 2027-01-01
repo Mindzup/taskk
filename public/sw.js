@@ -3,7 +3,7 @@
 // (réseau coupé, connexion expirée), l'ancienne version reste en place et l'installation sera retentée. Jamais de mélange de versions.
 // VERSION change dès qu'un fichier de l'app change (écrite par `npm run version`, vérifiée par les tests) : c'est elle qui fait
 // télécharger la nouvelle version. Les idées et les tâches, elles, sont dans la base du téléphone (base.js) ; l'API n'est jamais gardée ici.
-const VERSION = "f9e0292d6115";
+const VERSION = "c148d6f2580b";
 const CACHE = "idees-" + VERSION;
 const COQUE = ["/", "/app/style.css", "/app/ordi.css", "/app/main.js", "/app/accord.js", "/app/ordi.js", "/app/ui.js", "/app/tirer.js", "/app/etiquettes.js", "/app/discover.js", "/app/rouleau.js", "/app/vues-taches.js", "/app/planifier.js", "/app/heure.js", "/app/calendrier.js", "/app/base.js", "/app/images.js", "/app/voir.js", "/app/rappels.js", "/app/voix.js", "/app/regles.js", "/app/fuseau.js", "/app/ical.js", "/app/agendas.js", "/app/importer.js", "/app/todoist.js", "/app/ia.js", "/app/ia-windows.js", "/app/changements.js", "/app/sortir.js", "/app/version.js", "/app/veille.js", "/app/villes.js", "/app/ou.js", "/app/taches.js", "/app/couleur.js", "/app/moments.js", "/app/rappeler.js", "/app/repetitions.js", "/app/repeter.js", "/app/icones.js", "/app/apparence.js", "/app/geist.woff2", "/app/geist-ext.woff2", "/icone-rond-coche-180-c6260496.png", "/icone-blanc-liste-180-4bcd61ef.png", "/icone-blanc-rond-180-d0c4a444.png", "/icone-noir-rond-180-6d5eec30.png", "/icone-noir-liste-180-abc8f48e.png"];
 

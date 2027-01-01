@@ -25,7 +25,7 @@ const csp = (source) => `default-src 'none'; script-src ${source}; style-src ${s
 // Une adresse d'une version d'avant (autre empreinte) rend l'image d'aujourd'hui.
 const ICONE = /^\/icone-([a-z-]+)-(180|512)-[0-9a-f]{8}\.png$/, MANIFESTE = /^\/manifeste-([a-z-]+)-[0-9a-f]{8}\.webmanifest$/;
 // Les adresses sans nom d'icône : celles des versions 1 à 5.4, et celles qu'un téléphone essaie de lui-même. Elles rendent l'icône choisie.
-const IMAGE = /^\/api\/image\/([0-9a-f-]{36})$/;   // une image d'une idée
+const IMAGE = /^\/api\/image\/([0-9a-f-]{36})$/;   // une image d'une idée ou d'une tâche
 const AGENDA = /^\/api\/agenda\/([0-9a-f-]{36})$/;   // le fichier d'un agenda Google, de passage
 const ICONE_CHOISIE = /^\/(?:icone-(180|512)(?:-[0-9a-f]{8})?\.png|apple-touch-icon(?:-precomposed)?\.png|favicon\.ico)$/;
 const MESSAGES = { non: "Code refusé.", trop: "Trop d’essais. Réessaie dans 15 minutes." }, OUBLI = `<p class="oubli">Code oublié ? Dis à ton IA : « J’ai oublié mon code Taskk ».</p>`, GARDE = 60e3;

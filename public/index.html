@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-page="eab8cf85">
+<html lang="fr" data-page="294ae14a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -178,13 +178,13 @@
 <dialog id="ajout" class="feuille dessus" aria-label="Ajouter">
   <div class="tete-feuille">
     <div class="segments" id="mode" role="tablist" aria-label="Ce que tu ajoutes"><button type="button" role="tab" data-mode="tache" aria-selected="true">Tâche</button><button type="button" role="tab" data-mode="idee" aria-selected="false">Idée</button></div>
-    <span class="cote"><button type="button" id="joindre" class="rond" aria-label="Ajouter une image" hidden><svg class="trait"><use href="#i-image"/></svg></button><button type="button" id="dicter" class="rond" aria-label="Dicter"><svg class="trait"><use href="#i-micro"/></svg></button><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></span>
+    <span class="cote"><button type="button" id="joindre" class="rond" aria-label="Ajouter une image"><svg class="trait"><use href="#i-image"/></svg></button><button type="button" id="dicter" class="rond" aria-label="Dicter"><svg class="trait"><use href="#i-micro"/></svg></button><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></span>
   </div>
   <div id="saisie">
     <textarea id="champ" rows="1" placeholder="Une tâche ?" aria-label="Une tâche" enterkeyhint="done" autocapitalize="sentences" maxlength="4000"></textarea>
     <div id="champ-propose"></div>
-    <div id="ajout-images" class="images" role="group" aria-label="Images" hidden></div>
     <input id="champ-note" placeholder="Description" aria-label="Description" maxlength="4000" autocomplete="off" enterkeyhint="done">
+    <div id="ajout-images" class="images" role="group" aria-label="Images" hidden></div>
     <div id="compris" class="puces" role="group" aria-label="Ce qui a été compris" hidden></div>
     <div class="rangee">
       <div class="delais" id="delais-noter" role="group" aria-label="Revoir dans, en jours" hidden>
@@ -230,7 +230,7 @@
   <div class="tete-feuille"><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-bas"/></svg></button><button type="button" id="tache-lieu" class="puce" aria-label="Déplacer"></button><button type="button" id="tache-ok" class="bouton fort petit-bouton">OK</button></div>
   <div class="tache-tete"><button type="button" id="tache-coche" class="coche" aria-label="Terminer la tâche"><svg class="trait"><use href="#i-coche"/></svg></button><textarea id="tache-titre" rows="1" aria-label="Titre de la tâche" maxlength="500" enterkeyhint="done"></textarea></div>
   <textarea id="tache-note" rows="1" placeholder="Description" aria-label="Description" maxlength="4000"></textarea>
-  <div id="tache-images" class="images" role="group" aria-label="Images de l’idée" hidden></div>
+  <div id="tache-joint"><div id="tache-images" class="images" role="group" aria-label="Images" hidden></div><button type="button" id="tache-joindre" class="rond" aria-label="Ajouter une image"><svg class="trait"><use href="#i-image"/></svg></button></div>
   <ul class="lignes reglables">
     <li><button type="button" class="ligne" id="tache-date"><svg class="trait"><use href="#i-calendrier"/></svg><span class="l1">Date</span><span class="valeur entier" id="tache-date-v"></span></button></li>
     <li><button type="button" class="ligne" id="tache-heure" aria-expanded="false" aria-controls="tache-heure-zone"><svg class="trait"><use href="#i-horloge"/></svg><span class="l1">Heure</span><span class="valeur" id="tache-heure-v"></span></button></li>

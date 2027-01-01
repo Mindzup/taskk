@@ -46,7 +46,7 @@ Commencez par `node outils/taskk.mjs etat` : la commande dit ce qui manque et la
 
 **La dictée ne répond pas.** La limite quotidienne d'IA est peut-être atteinte. L'enregistrement reste dans le téléphone et se relance depuis l'app.
 
-**« Plus de place en ligne pour cette image. »** La base approche des 500 Mo gratuits et l'app garde le reste pour vos tâches et vos idées. Effacez pour de bon des idées de la corbeille : leurs images libèrent la place tout de suite.
+**« Plus de place en ligne pour cette image. »** La base approche des 500 Mo gratuits et l'app garde le reste pour vos tâches et vos idées. Effacez pour de bon des idées de la corbeille : leurs images libèrent la place tout de suite. Celles que vous retirez d'une tâche la libèrent au bout de 30 jours.
 
 **Une image refuse de partir.** Elle reste sur l'appareil et l'app réessaie. Ouvrez l'app avec du réseau et regardez en bas des Réglages.
 

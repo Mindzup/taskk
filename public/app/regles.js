@@ -33,7 +33,7 @@ export const TYPES = ["creer", "passer", "delai", "revoir", "texte", "projet", "
 export const TYPES_TACHE = ["t.creer", "t.modifier", "t.cocher", "t.decocher", "t.supprimer", "t.remettre", "t.annuler", "t.effacer"];
 export const TYPES_FILTRE = ["f.poser", "f.oter"];
 export const TYPES_SECTION = ["s.poser", "s.oter"];   // les sections d'un projet (depuis la version 3)
-export const TYPES_IMAGE = ["i.poser", "i.oter", "i.remettre"];   // les images d'une idée (depuis la version 6.1) : « sur » est l'image, « idee » son idée
+export const TYPES_IMAGE = ["i.poser", "i.oter", "i.remettre"];   // les images d'une idée (depuis la version 6.1) ou d'une tâche (6.6) : « sur » est l'image, « idee » le numéro de l'idée ou de la tâche qui la porte
 export const TYPES_REGLAGE = ["r.poser"];   // les réglages du compte : la couleur d'accent (depuis la version 4, voir couleur.js)
 export const sorte = (op) => (TYPES.includes(op?.type) ? "idee" : TYPES_TACHE.includes(op?.type) ? "tache" : TYPES_FILTRE.includes(op?.type) ? "filtre" : TYPES_SECTION.includes(op?.type) ? "section" : TYPES_REGLAGE.includes(op?.type) ? "reglage" : TYPES_IMAGE.includes(op?.type) ? "image" : null);
 export const visee = (op) => (sorte(op) === "idee" ? op.idee : op.sur);   // le numéro de l'idée, de la tâche, du filtre, de la section ou des réglages
@@ -83,16 +83,17 @@ export function reporterAttentes(idees, avant, apres, t) {
 // L'état d'avant un geste, gardé pour « Annuler », dit aussi dans quel fuseau ses dates sont écrites (rien = d'office).
 export const avecRepere = (photo) => (fuseau() === DOFFICE ? photo : { ...photo, fuseau: fuseau() });
 
-// --- Les images d'une idée ---
+// --- Les images d'une idée ou d'une tâche ---
 // L'appareil les réduit avant l'envoi (images.js) ; le serveur vérifie leur poids et que ce sont bien des JPEG (src/images.js).
-export const IMAGES = 4;                 // par idée, à l'écran ; le serveur en accepte un peu plus : deux appareils sans réseau ne se perdent rien
+export const IMAGES = 4;                 // par idée ou par tâche, à l'écran (une tâche née d'une idée : les siennes et celles de l'idée) ; le serveur en accepte un peu plus : deux appareils sans réseau ne se perdent rien
 export const IMAGES_AU_PLUS = 12, POIDS_IMAGE = 400000, POIDS_PETITE = 24000;   // en octets
 export const IMAGE_OTEE = 30 * 864e5;    // une image retirée reste là 30 jours, pour « Annuler »
-// `autour` : l'idée existe-t-elle, et combien d'images a-t-elle déjà ? Même façon de répondre que `appliquer`.
-export function appliquerImage(x, op, { idee = false, nombre = 0 } = {}) {
+// `autour` : l'idée existe-t-elle, sinon la tâche, et combien d'images a-t-elle déjà ? Même façon de répondre que `appliquer`. L'image d'une tâche
+// porte son numéro deux fois : dans `idee`, comme toutes les autres (un appareil resté en 6.5 la lit sans se tromper), et dans `tache`.
+export function appliquerImage(x, op, { idee = false, tache = false, nombre = 0 } = {}) {
   if (op.type === "i.poser") {
-    const l = Math.round(op.l), h = Math.round(op.h); if (x || !idee || nombre >= IMAGES_AU_PLUS || !(l > 0 && l <= 8000 && h > 0 && h <= 8000)) return undefined;
-    return { id: op.sur, idee: op.idee, l, h, ordre: Number.isFinite(op.ordre) ? Math.round(op.ordre) : op.t, cree: op.t, ote: null, poids: null };
+    const l = Math.round(op.l), h = Math.round(op.h); if (x || !(idee || tache) || nombre >= IMAGES_AU_PLUS || !(l > 0 && l <= 8000 && h > 0 && h <= 8000)) return undefined;
+    return { id: op.sur, idee: op.idee, ...(idee ? {} : { tache: op.idee }), l, h, ordre: Number.isFinite(op.ordre) ? Math.round(op.ordre) : op.t, cree: op.t, ote: null, poids: null };
   }
   if (!x) return undefined;
   if (op.type === "i.oter") return x.ote ? undefined : { ...x, ote: op.t };

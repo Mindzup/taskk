@@ -480,7 +480,7 @@ dialog.feuille[data-tire="part"]::backdrop, dialog.feuille[data-tire="revient"]:
 #fiche-texte { display: block; flex: 1 1 130px; width: 100%; min-height: 96px; padding: 2px 0; border: 0; background: none; resize: none; font-size: 22px; line-height: 29px; letter-spacing: -.02em; }
 #fiche-projet { align-self: flex-start; }
 #fiche[data-etat="corbeille"] #delais-fiche, #fiche[data-etat="corbeille"] #fiche-projet, #fiche[data-etat="tache"] #delais-fiche { display: none; }
-/* Les images d'une idée : des vignettes carrées ; en grand, tout l'écran (voir.js) */
+/* Les images d'une idée ou d'une tâche : des vignettes carrées ; en grand, tout l'écran (voir.js) */
 .images { display: flex; flex-wrap: wrap; gap: 8px; flex: none; }
 #fiche.avec-images:not([data-volet]) #fiche-texte { flex: 0 1 auto; field-sizing: content; min-height: 44px; } #fiche.avec-images:not([data-volet]) #fiche-images { margin: -6px 0 auto; }   /* les images juste sous le texte, les actions toujours en bas */
 #ajout-images:not([hidden]) { margin-bottom: 6px; }
@@ -491,7 +491,9 @@ button.vignette:active { opacity: .7; }
 .vignette.otee { background: none; border: 1px solid var(--bord); color: var(--encre); font-weight: 500; }
 .vignette.petite { grid-column: -2; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 10px; }
 .vignette.squelette { margin: 0; background: var(--plage); }
-#tache-images { padding-left: 34px; }
+/* Sous la description d'une tâche : les vignettes, et le bouton image à droite. À droite exprès : le menu « Coller / Remplir » de l'iPhone se pose à gauche, sous le curseur. */
+#tache-joint { display: flex; align-items: center; flex: none; min-height: 44px; margin: -10px -12px -8px 0; } #tache-images { flex: 1 1 0; min-width: 0; padding-left: 34px; } #tache[data-neuve] #tache-images { padding-left: 0; }
+#tache-joindre { flex: none; margin-left: auto; color: var(--doux); } #tache-joint:has(> #tache-joindre[hidden]):has(> #tache-images[hidden]) { display: none; }
 #joindre:disabled, #fiche-joindre:disabled { opacity: .35; }
 #voir { position: fixed; inset: 0; width: 100%; height: var(--ecran); max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--fond); color: var(--encre); overflow: hidden; }
 #voir::backdrop { background: var(--fond); }

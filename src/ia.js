@@ -47,7 +47,7 @@ export const lireIa = (env) => tout(env);
 // Un geste, ce qu'était la chose avant (`avant`) et ce qu'elle est devenue (`apres` : l'état d'avant le geste suivant, rien = son état d'aujourd'hui).
 const GESTES = `SELECT j.rowid AS rang, j.op, j.idee AS id, j.type, j.recu, j.avant, j.annule, j.acces, j.lot, (SELECT x.avant FROM journal x WHERE x.idee = j.idee AND x.rowid > j.rowid AND x.avant IS NOT NULL ORDER BY x.rowid LIMIT 1) AS apres FROM journal j`;
 // La personne a-t-elle touché à cette chose, à ses sous-tâches ou à ses images après l'IA ? Ses « Annuler », et ce qu'elle a elle-même annulé, ne comptent pas.
-const TOUCHEE = "SELECT 1 FROM journal y WHERE y.rowid > ?2 AND y.acces IS NULL AND NOT COALESCE(y.annule, 0) AND y.type NOT LIKE '%annuler' AND (y.idee = ?1 OR y.idee IN (SELECT id FROM taches WHERE parent = ?1) OR y.idee IN (SELECT id FROM images WHERE idee = ?1)) LIMIT 1";
+const TOUCHEE = "SELECT 1 FROM journal y WHERE y.rowid > ?2 AND y.acces IS NULL AND NOT COALESCE(y.annule, 0) AND y.type NOT LIKE '%annuler' AND (y.idee = ?1 OR y.idee IN (SELECT id FROM taches WHERE parent = ?1) OR y.idee IN (SELECT id FROM images WHERE idee = ?1) OR y.idee IN (SELECT id FROM images_taches WHERE tache = ?1)) LIMIT 1";
 const json = (s) => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
 const lireGeste = (l) => ({ op: l.op, id: l.id, type: l.type, avant: json(l.avant), apres: json(l.apres) });
 // Les plus récents d'abord, par demande. `avant` : la suite de la liste, à partir de ce rang.

@@ -236,7 +236,7 @@ html[data-clavier] .cal :is(.cal-bloc, .cal-chip):focus-visible { outline: 2px s
 /* --- Les images : vignettes plus petites, et l'endroit où l'image qu'on glisse va tomber --- */
 .vignette { width: 64px; height: 64px; border-radius: 10px; } .vignette.petite { width: 32px; height: 32px; border-radius: 7px; }
 .idee .image { margin-left: auto; margin-right: auto; }
-[data-volet].avec-images #fiche-texte { min-height: 34px; margin-bottom: 10px; } [data-volet] #fiche-images { margin: 0 0 18px; } [data-volet] #tache-images { margin: 0 0 16px; padding-left: 30px; }
+[data-volet].avec-images #fiche-texte { min-height: 34px; margin-bottom: 10px; } [data-volet] #fiche-images { margin: 0 0 18px; } [data-volet] #tache-joint { min-height: var(--r); margin: -8px -6px 12px 0; } [data-volet] #tache-images { padding-left: 30px; }
 [data-volet] > .tete-feuille .cote #fiche-joindre { margin-left: -1px; }
 #voir figure { padding: 64px 72px 40px; } #voir-rang { line-height: var(--r); } #voir > :is(#voir-avant, #voir-apres) { top: calc(50% + 12px); margin-top: calc(var(--r) / -2); }
 [data-depot] { border-radius: 14px; outline: 2px solid var(--encre); outline-offset: -2px; } .idee[data-depot] { outline-offset: 14px; } #idees[data-depot], dialog[data-depot] { border-radius: 0; }
