@@ -301,7 +301,6 @@ svg.trait { width: 24px; height: 24px; flex: none; fill: none; stroke: currentCo
 #t-defile { padding-top: 6px; }
 #t-recherche { margin-bottom: 8px; }
 #t-liste .vide { min-height: calc(var(--ecran) - 330px); }   /* à la même hauteur que l'écran vide de Discover */
-#t-liste .vide:has(+ .faites-jour) { min-height: calc((var(--ecran) - 330px) * .62); }   /* « 4 terminées » dessous, avec la place de se déplier sans bouger */
 .section { display: flex; align-items: flex-end; justify-content: space-between; min-height: 44px; padding: 14px 0 8px; }
 .section:first-child { padding-top: 0; }
 .section button, .entete > button[data-role="reporter-tout"] { min-height: 44px; margin: -14px 0; padding: 0 0 0 16px; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--encre); }
@@ -348,12 +347,33 @@ svg.trait.cloche { flex: none; width: 15px; height: 15px; stroke-width: 2; color
 .coche[aria-checked="true"]::before { background: var(--rond); }
 .coche[aria-checked="true"] svg { stroke-dashoffset: 0; }
 .tache.faite .titre { color: var(--doux); }
-/* Terminées aujourd'hui : une petite ligne grise tout en bas, qui se déplie sur place. */
+/* Terminées aujourd'hui : une petite ligne grise, qui se déplie sur place. Tout en bas, ou sous les points quand la journée est finie. */
 .faites-jour { display: flex; align-items: center; gap: 3px; min-height: 44px; margin-top: 10px; padding-right: 16px; font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--doux); }
 .faites-jour svg { width: 14px; height: 14px; transition: transform .25s var(--sortie); }
 .faites-jour[aria-expanded="true"] svg { transform: rotate(180deg); }
 .faites-jour + .taches { animation: apparait .25s; }
 @keyframes apparait { from { opacity: 0; } }
+/* La journée finie : « 6 terminées » sous les points, puis le soleil qui se couche, au milieu de la place qui reste. Le dessin prend de 130 à
+   210 px selon cette place ; 130 quand la liste est dépliée. Il ne joue qu'une fois : --passe (vues-taches.js) reprend l'animation où elle
+   en était quand l'écran est redessiné. Jamais la couleur d'accent ici : elle dit « en retard ». */
+#t-defile:has(.fini) { display: flex; flex-direction: column; padding-top: 0; }
+#t-liste:has(> .fini) { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
+#t-liste:has(> .fini) > * { flex: none; }
+#t-liste:has(> .fini) > .faites-jour { align-self: flex-start; margin-top: 0; padding-bottom: 18px; }   /* le mot tout près des points, la place du doigt gardée dessous */
+#t-liste > .fini { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 12px; text-align: center; }
+.horizon { flex: 1 0 130px; max-height: 210px; width: 210px; }
+.taches ~ .fini .horizon { max-height: 130px; }
+.astre { fill: var(--encre); }
+.sol { stroke: var(--bord); }
+.reflet { stroke: var(--encre); stroke-width: 1.6; stroke-linecap: round; }
+.fini h2 { margin-top: 14px; font-size: 22px; line-height: 28px; font-weight: 560; letter-spacing: -.02em; }
+.fini p { margin-top: 5px; font-size: 15px; line-height: 21px; font-weight: 400; letter-spacing: 0; color: var(--doux); }
+.se-couche .astre { animation: couche 1.7s var(--passe) cubic-bezier(.25, .1, .25, 1) both; }
+.se-couche .reflet { transform-box: fill-box; transform-origin: center; animation: reflet .6s calc(.9s + var(--passe)) ease-out both; }
+.se-couche .reflet:nth-of-type(3) { animation-delay: calc(1.05s + var(--passe)); } .se-couche .reflet:nth-of-type(4) { animation-delay: calc(1.2s + var(--passe)); } .se-couche .reflet:nth-of-type(5) { animation-delay: calc(1.35s + var(--passe)); }
+.se-couche :is(h2, p) { animation: apparait .6s calc(.8s + var(--passe)) both; }
+@keyframes couche { from { transform: translateY(-52px); } }
+@keyframes reflet { from { transform: scaleX(0); opacity: 0; } }
 li[data-finie] .titre { text-decoration: line-through; text-decoration-thickness: 1px; }
 li[data-finie] .coche[aria-checked="true"] { --rond: var(--eteint); }
 .taches > li.part { animation: referme .28s .3s ease-in both; overflow: hidden; }
@@ -523,6 +543,10 @@ button.vignette:active { opacity: .7; }
 #fuseau-liste .l1 { grid-area: 1 / 1; } #fuseau-liste .l2 { grid-area: 2 / 1; } #fuseau-liste .valeur { grid-area: 1 / 2 / span 2; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; } #fuseau-liste .valeur svg { position: static; width: 20px; height: 20px; color: var(--encre); } #fuseau > .petit { margin-top: 0; }
 #choix-note { margin-top: -6px; text-wrap: pretty; }
 #projet-oter { flex: none; margin-top: auto; height: 48px; border-radius: 24px; font-size: 16px; font-weight: 500; }
+/* Réglages, une version plus récente : sobre, sans couleur. La phrase se copie, ou se lit pour être retapée sur l'ordinateur. */
+#reglage-version { display: grid; gap: 10px; margin-bottom: 8px; } #reglage-version[hidden] { display: none; } #reglage-version p { margin: 0; } #reglage-version .ligne { min-height: 44px; padding: 0; cursor: default; } #reglage-version .l1 { font-weight: 600; }
+#reglage-version .lien { display: inline-flex; align-items: center; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } #version-phrase { font-size: 17px; line-height: 24px; text-wrap: pretty; user-select: text; -webkit-user-select: text; }
+#reglage-version .bouton { height: 48px; padding: 0 16px; border-radius: 24px; font-size: 16px; } #version { margin: 0; text-align: center; font-size: 13px; }
 /* Réglages, les rappels : un bouton pour activer, puis de quoi essayer. */
 #reglage-rappels { display: grid; gap: 10px; margin-bottom: 8px; }
 #reglage-rappels .bouton { height: 48px; padding: 0 16px; border-radius: 24px; font-size: 16px; }

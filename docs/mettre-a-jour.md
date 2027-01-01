@@ -2,7 +2,9 @@
 
 ## Mettre à jour
 
-Demandez à votre IA, dans le dossier de Taskk : « Mets Taskk à jour. » Ou tapez :
+Quand une nouvelle version existe, une ligne apparaît en haut des Réglages, avec [ce qui change](nouveautes.md) et la phrase à dire à votre IA. L'app regarde une fois par jour au plus, quand vous l'ouvrez. Elle ne se met jamais à jour seule.
+
+Demandez à votre IA, sur l'ordinateur : « Mets Taskk à jour : trouve son dossier (souvent ~/taskk), lis AGENTS.md et lance mettre-a-jour. » Ou tapez :
 
 ```
 node outils/taskk.mjs mettre-a-jour

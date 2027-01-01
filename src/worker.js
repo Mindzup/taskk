@@ -16,6 +16,7 @@ import { VILLES, nomFuseau } from "../public/app/villes.js";
 import { ICONES, iconeValide } from "../public/app/icones.js";
 import { mcp } from "./mcp.js";
 import { changements, lireIa, reglerIa } from "./ia.js";
+import { versions } from "./version.js";
 import { arreter, chaqueMinute, cleRappels, essai, ouvert, presenter } from "./rappels.js";
 
 const SUR = { "X-Robots-Tag": "noindex, nofollow, noarchive", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin", "Strict-Transport-Security": "max-age=31536000", "Permissions-Policy": "camera=(), microphone=(self), geolocation=()" };
@@ -138,6 +139,7 @@ export default {
     if (ici === "/api/etat") return json(await etat(env), 200, renouveler);
     const image = ici.match(IMAGE); if (image) { const b = await lireImage(env, image[1], url.searchParams.has("petite")); return b ? repondre(b) : json({ erreur: "Image absente." }, 404); }
     const agenda = ici.match(AGENDA); if (agenda) { const [statut, r] = await passerAgenda(env, agenda[1]); return statut === 200 ? repondre(r) : json(r, statut); }
+    if (ici === "/api/version") return json(await versions(env));   // la version installée, et la dernière publiée si elle est plus récente
     if (ici === "/api/rappels") return json(cleRappels(env));
     if (ici === "/api/ia") { const [statut, r] = await lireIa(env); return json(r, statut); }
     if (ici === "/api/ia/changements") return json(await changements(env, Number(url.searchParams.get("avant")) || 0));

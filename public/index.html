@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-page="2c157233">
+<html lang="fr" data-page="5fbe71be">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -372,6 +372,12 @@
 <dialog id="reglages" class="feuille" aria-label="Réglages">
   <div class="tete-feuille"><h2 id="reglages-titre">Réglages</h2><button type="button" class="rond fermer" aria-label="Fermer"><svg class="trait"><use href="#i-fermer"/></svg></button></div>
   <div id="reglages-accueil">
+    <div id="reglage-version" hidden>
+      <div class="ligne"><span class="l1" id="version-neuve"></span><a class="lien" href="https://github.com/Mindzup/taskk/blob/main/docs/nouveautes.md" target="_blank" rel="noopener noreferrer">Ce qui change</a></div>
+      <p class="petit">À dire à ton IA, sur ton ordinateur :</p>
+      <p id="version-phrase">Mets Taskk à jour : trouve son dossier (souvent ~/taskk), lis AGENTS.md et lance mettre-a-jour.</p>
+      <button type="button" id="version-copier" class="bouton">Copier la phrase pour mon IA</button>
+    </div>
     <ul class="lignes">
       <li><button type="button" id="export-texte" class="ligne"><span class="l1">Exporter idées et tâches</span><span class="l2">Un fichier texte, lisible partout</span></button></li>
       <li><button type="button" id="export-json" class="ligne"><span class="l1">Sauvegarde complète</span><span class="l2">Un fichier JSON, avec l’historique</span></button></li>
@@ -416,6 +422,7 @@
     </div>
     <p id="synchro" class="petit"></p>
     <form method="post" action="/deconnexion" id="sortir"><p id="sortir-mot" class="petit" role="alert" hidden></p><button class="bouton">Se déconnecter</button></form>
+    <p id="version" class="petit" hidden></p>
   </div>
 </dialog>
 

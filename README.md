@@ -72,11 +72,12 @@ Ces temps de calcul ont été mesurés sur un compte payant, sans images, et pas
 - **En français**, partout dans le monde : l'app prend le fuseau horaire de votre appareil, et vous pouvez en changer.
 - **Connecter une IA est facultatif.** Vous coupez son accès quand vous voulez, et vous annulez ce qu'elle a changé. Ce qu'elle lit part chez son fournisseur. Claude Code et Codex ont été essayés pour de vrai, sur Mac ; pour Cursor et pour Windows, seulement la commande à copier.
 - **Les notifications demandent iOS 16.4** ou plus récent, et l'app ajoutée à l'écran d'accueil.
+- **Rien ne se met à jour sans vous.** Quand une nouvelle version existe, les Réglages le disent et donnent la phrase à dire à votre IA : [nouveautés](docs/nouveautes.md).
 - **Vos données restent sur votre compte Cloudflare.** Nous n'en voyons rien : [qui voit quoi](docs/confidentialite.md).
 
 ## Documentation
 
-[iPhone et ordinateur](docs/iphone-et-mac.md) · [Importer de Todoist](docs/importer-todoist.md) · [Google Agenda](docs/google-agenda.md) · [Connecter son IA](docs/connecter-son-ia.md) · [Mettre à jour](docs/mettre-a-jour.md) · [Dépannage](docs/depannage.md) · [Confidentialité](docs/confidentialite.md) · [Installer à la main](docs/installer.md) · [Une vraie app Apple ?](docs/vraie-app.md) · [Design](DESIGN.md) · [Crédits](CREDITS.md)
+[iPhone et ordinateur](docs/iphone-et-mac.md) · [Importer de Todoist](docs/importer-todoist.md) · [Google Agenda](docs/google-agenda.md) · [Connecter son IA](docs/connecter-son-ia.md) · [Mettre à jour](docs/mettre-a-jour.md) · [Nouveautés](docs/nouveautes.md) · [Dépannage](docs/depannage.md) · [Confidentialité](docs/confidentialite.md) · [Installer à la main](docs/installer.md) · [Une vraie app Apple ?](docs/vraie-app.md) · [Design](DESIGN.md) · [Crédits](CREDITS.md)
 
 ## Licence
 

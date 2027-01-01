@@ -43,6 +43,17 @@ Ton travail s'arrête là, sans attendre que la personne ait choisi son code. Ne
 
 Relancer `installer` n'efface rien et reprend où elle s'est arrêtée. Seul effet, tant que le code n'est pas choisi : un nouveau QR code remplace l'ancien, qui s'éteint.
 
+## Mettre à jour
+
+La personne te dit « Mets Taskk à jour », souvent avec la phrase donnée par les Réglages de l'app. L'app ne sait pas où est son dossier : à toi de le trouver.
+
+1. **Trouve le dossier** : `~/taskk` d'habitude. Sinon, cherche dans son dossier personnel celui qui contient `outils/taskk.mjs`. S'il y en a plusieurs, le bon contient aussi `.taskk/etat.json`. Introuvable (autre ordinateur, dossier effacé) ? Reprends-le comme aux étapes 1 et 2 d'« Installer », puis continue ici : la commande retrouve l'app et ses données sur le compte Cloudflare.
+2. **Lance, depuis ce dossier, avec un délai de 10 minutes** : `node outils/taskk.mjs mettre-a-jour`. Elle sauvegarde, teste, met en ligne et vérifie. Si une page Cloudflare s'ouvre, la personne clique sur **Autoriser**. Les codes de sortie sont ceux du tableau plus haut.
+3. **Dis-lui** la version en ligne et, en deux ou trois lignes, ce qui change (`docs/nouveautes.md`). Ses appareils la prennent à leur prochaine ouverture.
+
+- « Taskk n'est pas encore sur ce compte » : **ne lance pas `installer`**, il créerait une deuxième app, vide. Demande-lui avec quel compte Cloudflare elle l'avait installée.
+- Des fichiers ont été modifiés dans le dossier : suis `docs/mettre-a-jour.md`, sans rien écraser.
+
 ## La seule question permise
 
 « Quel compte Cloudflare ? », et seulement si la commande sort avec le code 2. Tout le reste a une valeur par défaut, ou se choisit dans l'app : code d'accès, prénom, couleur, projets, fuseau horaire (celui de l'appareil est déjà proposé). Ne propose ni nom, ni adresse, ni option.
@@ -87,7 +98,8 @@ Le reste est dans `docs/depannage.md`.
 
 | La personne veut | Commande ou guide |
 |---|---|
-| mettre à jour (rien de nouveau ? la commande le dit et s'arrête), revenir en arrière | `node outils/taskk.mjs mettre-a-jour`, `revenir` ; `docs/mettre-a-jour.md` |
+| mettre à jour | « Mettre à jour », plus haut. Rien de nouveau ? La commande le dit et s'arrête |
+| revenir à la version d'avant | `node outils/taskk.mjs revenir` ; `docs/mettre-a-jour.md` |
 | un mode d'emploi : Dock, clavier, images, fuseau horaire, notifications | `docs/iphone-et-mac.md` : réponds avec |
 | « un nouveau lien Taskk », la page du QR code fermée, un code oublié ou connu de quelqu'un | `node outils/taskk.mjs code-oublie`. Si `etat` dit que le code est déjà choisi et que la personne le connaît, l'adresse de l'app suffit |
 | une copie de ses données | dans l'app, Réglages (dans Parcourir sur iPhone) : « Exporter idées et tâches », lisible, sans les images ; « Sauvegarde complète », avec elles. Copie de secours technique : `node outils/taskk.mjs sauvegarde`, un fichier `.sql`, images comprises. Aucun n'est protégé, et tous contiennent ses notes, ses tâches terminées et sa corbeille : à garder pour elle. Un ami veut l'app ? Donne-lui le lien GitHub |

@@ -86,11 +86,13 @@ function vueAuj() {
   const m = monde.taches, auj = jourLocal(), v = vueAujourdhui(m), tri = options().tri === "priorite", jour = tri ? [...v.jour].sort(TRIS.priorite) : v.jour, tout = [...v.retard, ...jour];
   const faites = ui.selection ? "" : blocFaites(faitesDuJour(m));
   const rdvs = rdvAuj();
-  if (!tout.length) { const suite = vueAVenir(m)[0]; return [rdvs + vide(faites ? "Tout est fait." : rdvs ? "Aucune tâche aujourd’hui." : "Rien pour aujourd’hui.", suite ? `Prochaine tâche : ${libelleJour(suite.jour, auj).toLowerCase()}.` : aFaire(m).length ? "Rien n’est daté pour aujourd’hui." : ordi() ? (auDoigt() ? "« Ajouter » en crée une." : "La touche N ajoute une tâche.") : "Le bouton + ajoute une tâche.") + faites, tout]; }
+  if (!tout.length && faites) return [faites + rdvs + journeeFinie(vueAVenir(m)[0]?.jour, auj), tout];
+  if (!tout.length) { const suite = vueAVenir(m)[0]; return [rdvs + vide(rdvs ? "Aucune tâche aujourd’hui." : "Rien pour aujourd’hui.", suite ? `Prochaine tâche : ${libelleJour(suite.jour, auj).toLowerCase()}.` : aFaire(m).length ? "Rien n’est daté pour aujourd’hui." : ordi() ? (auDoigt() ? "« Ajouter » en crée une." : "La touche N ajoute une tâche.") : "Le bouton + ajoute une tâche."), tout]; }
   const html = (v.retard.length ? entete("En retard", { groupe: "retard", classe: "retard", html: '<button type="button" data-role="reporter-tout">Reporter</button>' }) + lignes(v.retard, { sousRetard: true }) + entete("Aujourd’hui", { groupe: "jour:" + auj, compte: jour.length }) : "") + lignes(jour, { sansJour: true });
   return [rdvs + liste(html, tri ? "" : "jour", "jour:" + auj) + faites, tout];
 }
-// Tout en bas d'Aujourd'hui : ce qui est déjà fait, en une petite ligne grise, repliée. Un toucher la déplie sur place.
+// Ce qui est déjà fait aujourd'hui, en une petite ligne grise, repliée. Un toucher la déplie sur place. Tout en bas tant qu'il reste une
+// tâche ; juste sous la rangée de points quand la journée est finie.
 const blocFaites = (l) => (l.length ? `<button type="button" class="faites-jour" data-role="faites" aria-expanded="${!!ui.faites}">${l.length} terminée${l.length > 1 ? "s" : ""}${icone("bas")}</button>${ui.faites ? liste(lignes(l, { finie: true, histo: true, sansJour: true })) : ""}` : "");
 function deplierFaites() {
   ui.faites = !ui.faites; dessinerTaches(); const b = $(".faites-jour"), l = b?.nextElementSibling; if (!ui.faites || !l) return;
@@ -98,6 +100,14 @@ function deplierFaites() {
   // second toucher au même endroit ne tombe pas sur l'une d'elles.
   const manque = l.getBoundingClientRect().top + Math.min(l.offsetHeight, 190) - ($("#barre").getBoundingClientRect().top || innerHeight); if (manque <= 0) return;
   avale = Date.now() + 500; $("#t-defile").scrollBy({ top: manque, behavior: calme() ? "auto" : "smooth" });
+}
+// La journée finie : tout est fait, et au moins une tâche l'a été aujourd'hui. Le soleil se couche sur une ligne fine (style.css). Chaque dessin de l'écran refait ces éléments : `coucher` leur dit où en est l'animation, pour qu'elle ne joue qu'une fois.
+const journeeFinie = (jour, auj) => `<div class="fini"><svg class="horizon" viewBox="0 0 220 220" aria-hidden="true"><clipPath id="au-dessus"><rect width="220" height="124"/></clipPath><g clip-path="url(#au-dessus)"><circle class="astre" cx="110" cy="124" r="46"/></g><line class="sol" x1="18" y1="124" x2="202" y2="124"/><line class="reflet" x1="72" y1="136" x2="148" y2="136" opacity=".55"/><line class="reflet" x1="83" y1="147" x2="137" y2="147" opacity=".38"/><line class="reflet" x1="94" y1="158" x2="126" y2="158" opacity=".24"/><line class="reflet" x1="103" y1="169" x2="117" y2="169" opacity=".14"/></svg><h2>À demain.</h2>${jour ? `<p>Prochaine tâche ${/^\d/.test(libelleJour(jour, auj)) ? "le " : ""}${libelleJour(jour, auj).toLowerCase()}</p>` : ""}</div>`;
+const COUCHER = 2000; let couche = null;   // couche : { jour, debut }, la journée finie déjà montrée ; rien tant qu'il reste une tâche
+function coucher(zone, jour) {
+  const f = $(".fini", zone); if (!f) { couche = null; return; }
+  if (couche?.jour !== jour) couche = { jour, debut: performance.now() };
+  const passe = performance.now() - couche.debut; if (passe < COUCHER) { f.style.setProperty("--passe", `${-Math.round(passe)}ms`); f.classList.add("se-couche"); }
 }
 const auDoigt = () => matchMedia("(pointer: coarse)").matches;   // une tablette couchée : pas de clavier à citer
 function vueAvenir() {
@@ -279,7 +289,7 @@ export function dessinerTaches() {
   $("#taches").dataset.genre = genre;
   $("#barre").hidden = !!sel; $("#selection").hidden = !sel; for (const b of $$("#selection button")) b.disabled = !sel?.size;
   const zone = $("#t-liste"), cle = cleVue() + "|" + (genre === "avenir" ? ui.cal.jour || "" : "");
-  zone.classList.toggle("selection", !!sel); zone.innerHTML = html;
+  zone.classList.toggle("selection", !!sel); zone.innerHTML = html; if (genre === "auj") coucher(zone, auj);
   if (cle !== dernier) { dernier = cle; $("#t-defile").scrollTop = 0; zone.classList.remove("entre"); void zone.offsetWidth; zone.classList.add("entre"); }
   liens.dessine?.();
 }

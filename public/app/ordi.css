@@ -69,7 +69,7 @@ kbd { font: 500 12px/18px "Geist", -apple-system, sans-serif; letter-spacing: 0;
 .defile:hover { scrollbar-color: var(--plage) transparent; }
 #t-defile { padding-top: 14px; }
 #t-liste, #t-recherche, #liste, #vocales, #toutes > .recherche { max-width: var(--colonne); }
-#t-liste .vide, #t-liste .vide:has(+ .faites-jour) { min-height: 0; align-items: flex-start; padding: 24px 0; text-align: left; }
+#t-liste .vide { min-height: 0; align-items: flex-start; padding: 24px 0; text-align: left; }
 .vide h1 { font-size: 20px; line-height: 26px; } .vide p { font-size: 15px; }
 
 /* Une ligne de tâche : plus serrée, un fond au survol, un fond plus clair quand elle est ouverte à droite */
@@ -93,7 +93,7 @@ html[data-clavier] [data-choisie] > .tache:has(> .corps:focus-visible) { backgro
 .entete .replier { min-height: 30px; margin: -8px 0 -8px -3px; }
 .section button, .entete > button[data-role="reporter-tout"] { min-height: 30px; margin: -8px 0; font-size: 14px; } .section .rond, .entete .rond { margin: -8px -8px -8px 0; }
 .lab, .section, .entete h2 { font-size: 11px; }
-.faites-jour { min-height: 34px; } .faites-jour:hover { color: var(--encre); }
+.faites-jour { min-height: 34px; } #t-liste:has(> .fini) > .faites-jour { padding-bottom: 0; } .faites-jour:hover { color: var(--encre); }
 
 /* Les autres lignes : idées, recherche, projets, menus */
 .ligne { min-height: var(--r); padding: 6px 0; column-gap: 12px; }
@@ -181,7 +181,7 @@ dialog.feuille:not([data-volet]) > .tete-feuille::before { content: none; }
 #dicter { box-shadow: none; } #compris .puce { height: 28px; } #astuce { font-size: 13px; margin-top: 8px; }
 #nom { width: 420px; } #projet, #filtre { width: 480px; } #reglages { width: 480px; } #tache:not([data-volet]) { width: 480px; }
 #tache:not([data-volet]) .tete-feuille .fermer { order: 3; margin-left: 6px; } #tache:not([data-volet]) #tache-lieu { margin-left: 0; } #tache:not([data-volet]) .du-volet:has(#tache-projet) { display: none; }
-#modes button { padding: 0 8px; } #sortir .bouton, #reglage-rappels .bouton { height: 38px; font-size: 14px; } .pastilles { margin: 4px -8px 0; } .pastille i { width: 24px; height: 24px; }
+#modes button { padding: 0 8px; } #version-phrase { font-size: 15px; line-height: 21px; } #sortir .bouton, :is(#reglage-rappels, #reglage-version) .bouton { height: 38px; font-size: 14px; } .pastilles { margin: 4px -8px 0; } .pastille i { width: 24px; height: 24px; }
 #projet-oter { height: 36px; font-size: 14px; } #perso .puce, #filtre .puce { height: 32px; padding: 0 12px; font-size: 14px; } .semaine button { height: 34px; font-size: 14px; } #perso-resume { top: 30px; margin: -12px -17px -4px; padding: 8px 17px; }
 .propositions button { min-height: var(--r); font-size: 15px; border-radius: 9px; } .propositions button:hover { background: var(--survol); }
 dialog.feuille:focus { outline: none; }

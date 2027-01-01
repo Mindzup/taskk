@@ -10,6 +10,7 @@ Taskk tourne sur votre compte Cloudflare. Il n'y a pas de serveur entre vous et 
 | **Cloudflare**, votre hébergeur | ce qu'un hébergeur peut techniquement lire : la base est chez lui, sur votre compte |
 | **Apple ou Google** | qu'une notification arrive, et quand. Son texte est chiffré entre l'app et votre appareil |
 | **L'IA qui installe** | les fichiers de ce dossier et l'adresse de l'app. Jamais votre code. Vos tâches, elle pourrait les lire plus tard : voir « L'autorisation Cloudflare » |
+| **GitHub**, où Taskk est publiée | qu'un serveur Cloudflare demande le numéro de la dernière version. Ni votre adresse, ni votre compte, ni votre version |
 | **Google**, si vous branchez votre agenda | que Cloudflare vient lire cet agenda, et quand. Rien de vos tâches ni de vos idées |
 | **Votre IA**, si vous la connectez | vos tâches, vos idées et vos projets. Ce qu'elle lit part chez son fournisseur : Anthropic, OpenAI ou un autre. Ni votre code, ni vos réglages (sauf le fuseau horaire), ni vos images, ni votre agenda |
 | **Todoist** | rien. Les fichiers importés sont lus sur votre appareil |
@@ -23,6 +24,8 @@ Taskk tourne sur votre compte Cloudflare. Il n'y a pas de serveur entre vous et 
 **Google Agenda.** L'adresse secrète de votre agenda est rangée dans votre base. L'app ne la remontre jamais, même à vous, et elle n'est ni dans les exports, ni dans les sauvegardes. Le contenu de l'agenda ne fait que passer par Cloudflare : ce sont vos appareils qui le lisent et en gardent une copie. Retirer l'agenda efface l'adresse, et la copie de chaque appareil à sa prochaine ouverture.
 
 **Connecter une IA.** L'accès se crée dans l'app, avec une clé montrée une seule fois ; la base n'en garde qu'une empreinte. Cette clé n'ouvre que les tâches, les idées et les projets. À chaque question, l'IA lit ce dont elle a besoin, et ce texte part chez son fournisseur, selon ses règles à lui : Taskk n'y peut rien. Couper l'accès arrête tout de suite la lecture, sans effacer ce que le fournisseur a déjà reçu. L'app garde la liste de ce que l'IA a changé. Tout est dans [Connecter son IA](connecter-son-ia.md).
+
+**Les nouvelles versions.** Une fois par jour au plus, quand vous ouvrez l'app, votre serveur lit sur GitHub le numéro de la dernière version de Taskk. Rien de vous ne part avec cette demande, et l'app ne garde de la réponse qu'un numéro. « Ce qui change », dans les Réglages, ouvre une page de GitHub dans votre navigateur, comme n'importe quel lien.
 
 **La dictée.** L'enregistrement part vers l'IA de Cloudflare, sur votre compte, qui renvoie le texte. Taskk ne garde pas le son une fois transcrit. Hors connexion, il attend dans le téléphone.
 

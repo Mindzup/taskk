@@ -6,6 +6,7 @@ import { enLocal } from "./fuseau.js";
 import { brancherAgendas, majAgendas } from "./agendas.js";
 import { brancherIa, maj as majIa } from "./ia.js";
 import { brancherSortie } from "./sortir.js";
+import { brancherVersion, demanderVersion } from "./version.js";
 import { brancherVeille, surGeste } from "./veille.js";
 import { alerteFuseau, brancherFuseau, majFuseau } from "./ou.js";
 import { ecart, jourLocal, normaliser } from "./regles.js";
@@ -300,7 +301,7 @@ function depuisFiche(type, plusDe, message) {
 }
 
 // --- Réglages : une feuille courte. Les projets se gèrent dans Parcourir › Projets. ---
-function ouvrirReglages() { ouvrirFeuille($("#reglages")); dessinerReglages(); regarderRappels(); for (const f of ["texte", "json"]) if (tot(f)) preparerExport(f).then((x) => (ui.exports[f] = x), () => {}); }
+function ouvrirReglages() { ouvrirFeuille($("#reglages")); dessinerReglages(); regarderRappels(); demanderVersion(); for (const f of ["texte", "json"]) if (tot(f)) preparerExport(f).then((x) => (ui.exports[f] = x), () => {}); }
 function dessinerReglages() {
   const r = $("#reglages"); if (!r.open) return;
   const n = nombreEnAttente(); majFuseau(); majAgendas(); majIa();
@@ -499,7 +500,7 @@ function brancher() {
   $("#projet-ok").addEventListener("click", garderProjet);
   for (const z of [$("#projet-nom"), $("#projet-mots")]) z.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); garderProjet(); } });
   $("#projet").addEventListener("close", projetFerme); surBaisser($("#projet"), baisserProjet);
-  brancherSortie(); brancherIa(); brancherVeille(); surGeste(() => Date.now() < ui.gel || enGeste());
+  brancherSortie(); brancherVersion(); brancherIa(); brancherVeille(); surGeste(() => Date.now() < ui.gel || enGeste());
   document.addEventListener("keydown", (e) => { if (toucheDiscover(e)) e.preventDefault(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { recaler(); dessiner(); } });
   // Le contour de sélection ne sert qu'au clavier : il apparaît à la première touche de navigation, et s'efface au premier toucher ou clic.
