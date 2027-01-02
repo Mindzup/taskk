@@ -2,6 +2,10 @@
 
 Pour les avoir, dites à votre IA : « Mets Taskk à jour. » Elle lance une commande, et vos tâches et vos idées ne bougent pas : [mettre à jour](mettre-a-jour.md).
 
+## 6.6.2
+
+- **Sur ordinateur, l'app prend toute la largeur de la fenêtre**, avec ou sans le détail d'une tâche ouvert. Et le numéro écrit en bas des Réglages est celui de l'app ouverte sur cet appareil : s'il est en retard, fermez-la puis rouvrez-la.
+
 ## 6.6
 
 - **Des images dans les tâches**, comme dans les idées : jusqu'à 4, dès l'ajout ou sous la description. Dans une tâche faite à partir d'une idée, les images de l'idée comptent dans les 4.

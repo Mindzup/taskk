@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { CODE, SITE, appel, entrer, id, monde } from "./outils.mjs";
 import { aRenouveler, connexion, cookie, session } from "../src/acces.js";
 import { jourLocal } from "../public/app/regles.js";
-import { coque, empreinte, inscrite, liste, marque, marqueAJour } from "../outils/version.mjs";
+import { coque, empreinte, inscrite, liste, marque, marqueAJour, numero } from "../outils/version.mjs";
 import { ID_REGLAGES } from "../public/app/couleur.js";
 import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -141,6 +141,10 @@ test("le code du téléphone se lit sans erreur de syntaxe (une seule faute et l
     const r = spawnSync(process.execPath, ["--check", fileURLToPath(new URL("../public" + f, import.meta.url))]);
     assert.equal(r.status, 0, f + " : " + String(r.stderr).split("\n").slice(0, 5).join(" "));
   }
+});
+test("version : les Réglages disent le numéro de package.json, écrit dans le code du téléphone", () => {
+  assert.deepEqual(["6.6.0", "6.6.1", "6.10.0", "7.0.0"].map((v) => numero(v)), ["6.6", "6.6.1", "6.10", "7.0"]);
+  assert.ok(readFileSync(new URL("../public/app/main.js", import.meta.url), "utf8").includes(`const NUMERO = "${numero()}";`), "lance `npm run version`");
 });
 test("marque : le nom et les cinq icônes viennent de marque.json, partout ; chaque adresse porte une empreinte", async () => {
   assert.deepEqual(marqueAJour(), [], "lance `npm run version` : le nom ou une icône a changé");

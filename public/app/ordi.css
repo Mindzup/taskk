@@ -2,7 +2,7 @@
    téléphone et une tablette debout ne la voient jamais. Trois colonnes : la barre à gauche, la liste, la fiche à droite quand une tâche
    ou une idée est choisie. Les mêmes couleurs, les mêmes règles que style.css : à plat, un contour pour ce qui se touche, un plein pour
    ce qui valide. --lat : la barre ; --vol : le volet ; --r : la hauteur d'une ligne, plus grande au doigt. */
-:root { --lat: 232px; --vol: clamp(340px, 27vw, 420px); --r: 34px; --barre: 0px; --bas: 8px; --colonne: 760px; --survol: color-mix(in oklab, var(--appui) 62%, var(--fond)); --choisi: var(--appui); --ecran: 100vh; }
+:root { --lat: 232px; --vol: clamp(340px, 27vw, 420px); --r: 34px; --barre: 0px; --bas: 8px; --survol: color-mix(in oklab, var(--appui) 62%, var(--fond)); --choisi: var(--appui); --ecran: 100vh; }
 :root[data-replie] { --lat: 64px; }
 @media (pointer: coarse) { :root { --r: 44px; } #lateral kbd, #gestes kbd { display: none; } .tache .corps, .tache.fille .corps { padding-top: 12px !important; } .coche { height: 44px !important; } }
 body { font-size: 15px; }
@@ -47,12 +47,13 @@ body { font-size: 15px; }
 /* Une touche du clavier */
 kbd { font: 500 12px/18px "Geist", -apple-system, sans-serif; letter-spacing: 0; padding: 1px 6px; border: 1px solid var(--bord); border-radius: 5px; color: var(--doux); white-space: nowrap; }
 
-/* --- Le centre : la liste ne bouge pas quand le volet s'ouvre, sa place est déjà comptée --- */
-#app { max-width: none; margin: 0 0 0 var(--lat); --marge: max(36px, calc((100vw - var(--lat) - var(--vol) - var(--colonne)) / 2)); }
+/* --- Le centre : toute la place à droite de la barre, la même marge des deux côtés. Le volet ouvert, la liste prend ce qui reste à sa
+   gauche : son bord gauche ne bouge pas, seul le droit recule --- */
+#app { max-width: none; margin: 0 0 0 var(--lat); --marge: 36px; }
 [data-volet] #app { margin-right: var(--vol); }
 .ecran { padding-top: 26px; }
 .entre, #t-liste.entre, .cal.entre { animation: none; }
-#taches > .haut { min-height: 0; margin: 0 -8px 0 0; max-width: calc(var(--colonne) + 8px); align-items: flex-start; }
+#taches > .haut { min-height: 0; margin: 0 -8px 0 0; align-items: flex-start; }
 .haut .titres { padding: 0; }
 .haut h1, .grands button { font-size: 27px; line-height: 32px; font-weight: 600; letter-spacing: -.03em; }
 .haut .petit { margin-top: 3px; }
@@ -68,7 +69,6 @@ kbd { font: 500 12px/18px "Geist", -apple-system, sans-serif; letter-spacing: 0;
 .defile { scrollbar-width: thin; scrollbar-color: transparent transparent; padding-bottom: 72px; scroll-padding-bottom: 24px; }
 .defile:hover { scrollbar-color: var(--plage) transparent; }
 #t-defile { padding-top: 14px; }
-#t-liste, #t-recherche, #liste, #vocales, #toutes > .recherche { max-width: var(--colonne); }
 #t-liste .vide { min-height: 0; align-items: flex-start; padding: 24px 0; text-align: left; }
 .vide h1 { font-size: 20px; line-height: 26px; } .vide p { font-size: 15px; }
 
@@ -103,6 +103,7 @@ html[data-clavier] [data-choisie] > .tache:has(> .corps:focus-visible) { backgro
 :is(#t-liste, #liste, #recents, #choix-liste, #plan-rapides, #rappel-choix, #repete-choix, #reglages, #fuseau-liste) button.ligne { width: calc(100% + 20px); margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 9px; }
 :is(#t-liste, #liste) .ligne { min-height: 44px; }
 #liste .ligne { padding-top: 9px; padding-bottom: 9px; }
+#liste .l1 { max-width: 960px; }   /* une longue idée garde une largeur de lecture, même sur un très grand écran */
 button.ligne:hover:not(:disabled) { background: var(--survol); }
 .ligne[data-choisie], .ligne[data-choisie]:hover { background: var(--choisi) !important; }
 html[data-clavier] .ligne:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--bord); }
@@ -157,8 +158,8 @@ dialog.feuille[data-volet][open] { inset: 0 0 0 auto; z-index: 3; width: var(--v
 [data-volet].haute::after { height: 24px; margin: 0; }
 [data-volet] #fiche-texte { flex: 0 1 auto; field-sizing: content; min-height: 64px; margin: 6px 0 16px; font-size: 21px; line-height: 28px; font-weight: 600; } [data-volet] #fiche-etat { margin: 12px 0 18px; }
 .du-volet button:disabled { opacity: .6; }
-/* Fenêtre étroite : la fiche passe par-dessus la liste */
-@media (max-width: 1099px) { :root { --vol: 380px; } #app { --marge: 32px; } [data-volet] #app { margin-right: 0; } dialog.feuille[data-volet][open] { box-shadow: inset 1px 0 0 var(--bord); } }
+/* Fenêtre étroite : la fiche passe par-dessus le calendrier seulement, ses jours deviendraient illisibles */
+@media (max-width: 1099px) { #app { --marge: 28px; } [data-volet] #app[data-cal] { margin-right: 0; } [data-volet] #app[data-cal] ~ dialog.feuille[data-volet][open] { box-shadow: inset 1px 0 0 var(--bord); } }
 
 /* --- Les petites fenêtres : près de ce qu'on a cliqué (data-pres), ou au centre. ordi.js pose left et top. --- */
 dialog.feuille:not([data-volet]), dialog.feuille.haute:not([data-volet]), dialog.feuille.dessus { inset: 0 auto auto 0; width: 420px; max-width: calc(100vw - 24px); height: auto; max-height: calc(100vh - 24px); margin: 0; padding: 13px 17px 17px; border: 1px solid var(--bord); border-radius: 16px; box-shadow: none; scrollbar-width: thin; scrollbar-color: var(--filet) transparent; }
@@ -169,7 +170,7 @@ dialog.feuille[data-pres]::backdrop { background: none; }
 dialog.feuille:not([data-volet]) > .tete-feuille, :is(.feuille.haute, #reglages):not([data-volet]) > .tete-feuille { position: sticky; top: -13px; min-height: 0; margin: -13px -17px -4px; padding: 11px 11px 6px 17px; border-radius: 0; touch-action: auto; z-index: 4; background: var(--fond); box-shadow: none; }
 dialog.feuille:not([data-volet]) > .tete-feuille::before { content: none; }
 .tete-feuille h2 { padding: 0; font-size: 17px; line-height: 24px; font-weight: 600; } .tete-feuille .bouton { margin: 0 6px 0 0; height: max(32px, var(--r)); }
-#alerte-fuseau { width: min(var(--colonne), 100% - 2 * var(--marge)); margin: 12px 0 0 var(--marge); }
+#alerte-fuseau { width: calc(100% - 2 * var(--marge)); margin: 12px 0 0 var(--marge); }
 #choix { width: 280px; } #rdv { width: 320px; } #agendas { width: 400px; } #ia, #ia-cle, #ia-changes { width: 440px; } #ia .segments button { font-size: 14px; } :is(#ia, #ia-cle) .bouton { height: 38px; font-size: 14px; } .rdvs > button { min-height: 34px; padding: 4px 12px; font-size: 14px; } .rdvs { border-radius: 10px; } .rdvs > button:hover { background: var(--appui); } #fuseau:not([data-volet]) { width: 340px; max-height: min(560px, calc(100vh - 24px)); } #choix, #rappel, #repete, #planifier { padding-bottom: 10px; }
 #choix > .tete-feuille h2 { font-size: 13px; font-weight: 500; color: var(--doux); } #choix .fermer { display: none; } #choix[open] { gap: 2px; } #choix > .tete-feuille { padding-bottom: 4px; }
 #planifier, #rappel, #repete, #perso { width: 340px; }
@@ -188,8 +189,8 @@ dialog.feuille:focus { outline: none; }
 #aide { width: 400px; } #aide dl { display: grid; margin: 0; } #aide dl div { display: flex; align-items: center; justify-content: space-between; min-height: 34px; } #aide dt { font-weight: 400; } #aide dd { display: flex; gap: 5px; margin: 0; } #aide kbd { min-width: 26px; text-align: center; color: var(--encre); }
 
 /* --- À venir : toute la largeur --- */
-#app[data-cal] { max-width: none; --marge: 36px; } @media (max-width: 1099px) { #app[data-cal] { --marge: 32px; } }
-#app[data-cal] #taches > .haut { max-width: none; align-items: center; padding-bottom: 12px; }
+#app[data-cal] { max-width: none; }
+#app[data-cal] #taches > .haut { align-items: center; padding-bottom: 12px; }
 #app[data-cal] .cal { --gout: 64px; }
 #app[data-cal] .cal-j { min-height: 42px; }
 #app[data-cal] #cal-auj { order: 0; margin-right: 12px; }
@@ -200,10 +201,9 @@ dialog.feuille:focus { outline: none; }
 html[data-clavier] .cal :is(.cal-bloc, .cal-chip):focus-visible { outline: 2px solid var(--encre); outline-offset: 1px; }
 
 /* --- Idées --- */
-.idees-haut { margin-right: -8px; max-width: calc(var(--colonne) + 8px); gap: 0; } .grands button { min-height: 36px; }
+.idees-haut { margin-right: -8px; gap: 0; } .grands button { min-height: 36px; }
 #toutes { padding-top: 14px; } #toutes > .recherche { width: 100%; } #vers-corbeille { margin: 12px 0 0 -12px; }
 /* Discover : centré dans toute la place, ses touches écrites en bas */
-#app[data-vue="discover"] .idees-haut { max-width: none; margin-right: calc(24px - var(--marge)); }
 #discover { --marge: 32px; }
 .idee { left: max(80px, calc(50% - 400px)); right: max(80px, calc(50% - 400px)); text-align: center; } .idee .mots { text-wrap: balance; } .idee .ou { margin-bottom: 12px; }
 #d-points { right: 32px; }

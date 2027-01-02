@@ -303,11 +303,12 @@ function depuisFiche(type, plusDe, message) {
 
 // --- Réglages : une feuille courte. Les projets se gèrent dans Parcourir › Projets. ---
 function ouvrirReglages() { ouvrirFeuille($("#reglages")); dessinerReglages(); regarderRappels(); demanderVersion(); for (const f of ["texte", "json"]) if (tot(f)) preparerExport(f).then((x) => (ui.exports[f] = x), () => {}); }
+const NUMERO = "6.6.2";   // le numéro de package.json, écrit ici par `npm run version` : Réglages dit la version du code chargé sur cet appareil, pas celle du serveur
 function dessinerReglages() {
   const r = $("#reglages"); if (!r.open) return;
   const n = nombreEnAttente(); majFuseau(); majAgendas(); majIa();
   const d = defautRappels(); $("#rappels-defaut-v").textContent = d.length ? libelleRappel(d[0], { heure: "09:00" }) + (d.length > 1 ? ` +${d.length - 1}` : "") : "Aucun";
-  $("#synchro").textContent = [!monde.session ? "Connexion expirée" : monde.horsLigne ? "Hors connexion" : monde.synchro ? `À jour à ${HEURE.format(enLocal(monde.synchro))}` : "", n ? `${n} en attente d’envoi` : ""].filter(Boolean).join(" · ");
+  $("#synchro").textContent = [!monde.session ? "Connexion expirée" : monde.horsLigne ? "Hors connexion" : monde.synchro ? `À jour à ${HEURE.format(enLocal(monde.synchro))}` : "", n ? `${n} en attente d’envoi` : ""].filter(Boolean).join(" · "); $("#version").textContent = `Version ${NUMERO}`;
 }
 // --- Fiche d'un projet : nom, mots-clés, projet parent (un seul niveau), favori, actif ou en sommeil, supprimer ---
 let projetOuvert = null;

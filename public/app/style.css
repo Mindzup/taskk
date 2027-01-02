@@ -548,12 +548,13 @@ button.vignette:active { opacity: .7; }
 /* Réglages, une version plus récente : sobre, sans couleur. La phrase se copie, ou se lit pour être retapée sur l'ordinateur. */
 #reglage-version { display: grid; gap: 10px; margin-bottom: 8px; } #reglage-version[hidden] { display: none; } #reglage-version p { margin: 0; } #reglage-version .ligne { min-height: 44px; padding: 0; cursor: default; } #reglage-version .l1 { font-weight: 600; }
 #reglage-version .lien { display: inline-flex; align-items: center; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } #version-phrase { font-size: 17px; line-height: 24px; text-wrap: pretty; user-select: text; -webkit-user-select: text; }
-#reglage-version .bouton { height: 48px; padding: 0 16px; border-radius: 24px; font-size: 16px; } #version { margin: 0; text-align: center; font-size: 13px; }
+#reglage-version .bouton { height: 48px; padding: 0 16px; border-radius: 24px; font-size: 16px; }
 /* Réglages, les rappels : un bouton pour activer, puis de quoi essayer. */
 #reglage-rappels { display: grid; gap: 10px; margin-bottom: 8px; }
 #reglage-rappels .bouton { height: 48px; padding: 0 16px; border-radius: 24px; font-size: 16px; }
 #rappels-actifs { margin-top: -10px; } #rappels-actifs .ligne { cursor: default; }
 #agendas-liste:empty { display: none; } #agendas .ligne { cursor: default; } #agendas-liste .agenda { display: grid; min-width: 0; min-height: 44px; align-content: center; text-align: left; } #agendas-liste .agenda .l1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #agendas-liste .rond { margin-right: -10px; color: var(--doux); } #agendas-liste .rond svg { width: 18px; height: 18px; } #agendas-liste .l2 { display: block; white-space: normal; } #agendas-liste .l2.echec { color: var(--accent); }
+#version { margin: 0; text-align: center; font-size: 13px; }   /* tout en bas des Réglages */
 #agendas-suite, #agendas-form { display: grid; gap: 10px; justify-items: start; } #agendas-suite[hidden], #agendas-form[hidden] { display: none; } #agendas-suite > .petit { margin: 0; } #agendas .lien { padding: 0; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } #agendas-garde { margin: 0; } #agendas-form .bouton { width: 100%; } #agendas-form .lab { margin: 6px 0 0; } .etapes b { font-weight: 600; }
 #rdv p { margin: 0; overflow-wrap: anywhere; } #rdv-nom { white-space: normal; overflow-wrap: anywhere; } #rdv-quand { font-size: 17px; line-height: 24px; } #rdv-lieu, #rdv-note { font-size: 15px; line-height: 21px; white-space: pre-line; } #rdv-note { color: var(--doux); } #rdv .bouton { color: var(--encre); text-decoration: none; } #rdv a:not(.bouton) { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 /* Connecter une IA : les accès, la clé montrée une fois, et ce que l'IA a changé. */

@@ -1,4 +1,5 @@
-// La version de l'app et sa marque. `npm run version` fait deux choses, dans cet ordre :
+// La version de l'app et sa marque. `npm run version` écrit d'abord le numéro de package.json dans public/app/main.js (Réglages, tout en bas),
+// puis fait deux choses, dans cet ordre :
 // 1. la marque : le nom de l'app et ses icônes (marque.json) sont écrits partout où ils servent : la page de l'app, la page du code, la page
 //    d'installation, un manifeste par icône (public/manifestes/), la liste des icônes (public/app/icones.js, apparence.js), les fichiers
 //    gardés hors connexion. Le nom et les icônes se changent donc à un seul endroit, marque.json (les dessins sont
@@ -32,6 +33,8 @@ export function marque() {
   });
   return { nom, court, icones };
 }
+// Le numéro dit dans les Réglages, lu dans package.json (le seul endroit où on l'écrit) : « 6.6 » pour 6.6.0, mais « 6.6.1 ».
+export const numero = (v = JSON.parse(readFileSync(join(RACINE, "package.json"), "utf8")).version) => v.replace(/^(\d+\.\d+)\.0$/, "$1");
 // Ce que chaque fichier doit contenir : [chemin, texte attendu].
 export function marques() {
   const m = marque(), [une] = m.icones, nom = html(m.nom), court = html(m.court), lire = (f) => readFileSync(join(RACINE, f), "utf8");
@@ -41,6 +44,7 @@ export function marques() {
   return [
     ["public/index.html", nue.replace(' data-page=""', ` data-page="${accord}"`)],
     ["public/app/accord.js", lire("public/app/accord.js").replace(/const PAGE = "[^"]*"/, `const PAGE = "${accord}"`)],
+    ["public/app/main.js", lire("public/app/main.js").replace(/const NUMERO = "[^"]*"/, `const NUMERO = "${numero()}"`)],
     ["src/connexion.html", page(lire("src/connexion.html"))], ["src/installer.html", page(lire("src/installer.html"))],
     ...m.icones.map((i) => [`public/manifestes/${i.id}.webmanifest`, i.texte]),
     ["public/app/icones.js", `// Les icônes de l'app, celle d'office d'abord. Fichier écrit par \`npm run version\` d'après marque.json : ne pas le modifier à la main.\nexport const ICONES = ${JSON.stringify(m.icones.map(({ id, nom, i180, i512, manifeste }) => ({ id, nom, i180, i512, manifeste })), null, 2)};\nexport const iconeValide = (v) => ICONES.some((i) => i.id === v);\n`],
